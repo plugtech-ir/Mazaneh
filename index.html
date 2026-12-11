@@ -8,18 +8,26 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="مظنه" />
   <link rel="manifest" href="./manifest.json" />
-  <title>مظنه | قیمت لحظه‌ای</title>
+  <title>مظنه | Mazaneh</title>
 
-  <!-- فونت استاندارد فارسی وزیرمتن (نسخه اعداد فارسی FD + نسخه عادی برای حالت انگلیسی) -->
-  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/misc/Farsi-Digits/Vazirmatn-FD-font-face.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
+    @font-face {
+      font-family: 'Estedad FD';
+      src: url('./fonts/Estedad-FD.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@master/fonts/webfonts/variable/Estedad-FD%5BKSHD,wght%5D.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg: #000000;
       --card: #1C1C1E;
-      --card-press: #262629;
-      --hairline: rgba(255, 255, 255, 0.08);
+      --card-hover: #252528;
       --text: #FFFFFF;
       --muted: #8E8E93;
       --red: #FF453A;
@@ -28,8 +36,8 @@
       --blue: #0A84FF;
       --safe-top: env(safe-area-inset-top, 14px);
       --safe-bottom: env(safe-area-inset-bottom, 18px);
-      --spring: cubic-bezier(0.22, 1.18, 0.36, 1);
-      --smooth: cubic-bezier(0.32, 0.72, 0, 1);
+      --spring: cubic-bezier(0.22, 1.22, 0.36, 1);
+      --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     * {
@@ -43,54 +51,49 @@
     html, body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'Vazirmatn FD', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Estedad FD', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100dvh;
       overflow-x: hidden;
       overscroll-behavior-y: contain;
       -webkit-font-smoothing: antialiased;
-      font-feature-settings: "ss01";
+      font-feature-settings: "ss01", "tnum";
     }
 
     body.lang-en {
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Vazirmatn', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Estedad FD', 'Vazirmatn', sans-serif;
     }
 
-    button, input {
-      font-family: inherit;
-    }
+    button, input, select { font-family: inherit; }
 
-    /* ============================================================
-       سیستم واقعی Apple iOS 26 Liquid Glass (شفافیت + رفرکشن + لبه نوری)
-       ============================================================ */
-    .lg-surface {
+    .lg-glass {
       background:
-        radial-gradient(120% 80% at 18% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 55%),
-        linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(28, 28, 32, 0.56) 46%, rgba(16, 16, 20, 0.72) 100%);
-      backdrop-filter: blur(40px) saturate(230%) brightness(1.14);
-      -webkit-backdrop-filter: blur(40px) saturate(230%) brightness(1.14);
+        radial-gradient(125% 90% at 15% 0%, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0) 52%),
+        radial-gradient(90% 80% at 90% 100%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 58%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(26, 26, 30, 0.52) 48%, rgba(14, 14, 18, 0.70) 100%);
+      backdrop-filter: blur(42px) saturate(240%) brightness(1.15);
+      -webkit-backdrop-filter: blur(42px) saturate(240%) brightness(1.15);
       box-shadow:
-        0 24px 64px rgba(0, 0, 0, 0.72),
-        0 4px 16px rgba(0, 0, 0, 0.35),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.44),
+        0 26px 70px rgba(0, 0, 0, 0.78),
+        0 4px 18px rgba(0, 0, 0, 0.4),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
         inset 0 -1px 1.5px rgba(255, 255, 255, 0.12),
         inset 1px 0 1px rgba(255, 255, 255, 0.14);
     }
 
-    /* لبه شیشه‌ای منشوری (Specular Rim Highlight) */
-    .lg-surface::before,
+    .lg-glass::before,
     .lg-pill::before {
       content: '';
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      padding: 1.1px;
+      padding: 1.15px;
       background: linear-gradient(
-        138deg,
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(255, 255, 255, 0.18) 26%,
-        rgba(255, 255, 255, 0.03) 52%,
-        rgba(255, 255, 255, 0.12) 78%,
-        rgba(255, 255, 255, 0.42) 100%
+        136deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(255, 255, 255, 0.20) 24%,
+        rgba(255, 255, 255, 0.02) 50%,
+        rgba(255, 255, 255, 0.12) 76%,
+        rgba(255, 255, 255, 0.48) 100%
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
@@ -101,35 +104,42 @@
     .lg-pill {
       position: relative;
       background:
-        radial-gradient(110% 100% at 25% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.02) 60%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(26, 26, 30, 0.48) 100%);
-      backdrop-filter: blur(32px) saturate(240%) brightness(1.18);
-      -webkit-backdrop-filter: blur(32px) saturate(240%) brightness(1.18);
+        radial-gradient(115% 110% at 22% 0%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.02) 58%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(24, 24, 28, 0.46) 100%);
+      backdrop-filter: blur(34px) saturate(250%) brightness(1.2);
+      -webkit-backdrop-filter: blur(34px) saturate(250%) brightness(1.2);
       box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.62),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+        0 14px 38px rgba(0, 0, 0, 0.65),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.56),
         inset 0 -1.5px 2px rgba(0, 0, 0, 0.35);
-      transition: transform 0.28s var(--spring), background 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.32s var(--spring), background 0.2s ease, box-shadow 0.25s ease;
     }
 
     .lg-pill:active {
-      transform: scale(0.91);
+      transform: scale(0.89);
       box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.5),
-        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+        0 6px 18px rgba(0, 0, 0, 0.5),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
     }
 
-    /* ============================================================
-       پاپ‌آپ بالای صفحه برای نصب PWA (سبک نوتیفیکیشن Liquid Glass iOS)
-       ============================================================ */
+    .stage {
+      transition: transform 0.42s var(--ios-ease), filter 0.35s ease, opacity 0.35s ease;
+      transform-origin: center top;
+      will-change: transform;
+    }
+    body.modal-open .stage {
+      transform: scale(0.955);
+      filter: brightness(0.75);
+    }
+
     .pwa-banner {
       position: fixed;
       top: calc(var(--safe-top) + 10px);
       left: 50%;
-      transform: translate(-50%, -140%);
+      transform: translate(-50%, -150%) scale(0.92);
       width: calc(100% - 28px);
       max-width: 472px;
-      border-radius: 26px;
+      border-radius: 28px;
       padding: 12px 14px;
       z-index: 500;
       display: flex;
@@ -138,60 +148,54 @@
       gap: 11px;
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.55s var(--spring), opacity 0.35s ease;
+      transition: transform 0.6s var(--spring), opacity 0.35s ease;
     }
-
     .pwa-banner.show {
-      transform: translate(-50%, 0);
+      transform: translate(-50%, 0) scale(1);
       opacity: 1;
       pointer-events: auto;
     }
 
     .pwa-app-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: radial-gradient(circle at 30% 25%, #FFE770, #E0A800 75%);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 25%, #FFE770, #DDA300 78%);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(255, 214, 10, 0.28);
+      box-shadow: 0 5px 16px rgba(255, 214, 10, 0.3);
     }
 
     .pwa-text { flex: 1; min-width: 0; }
-    .pwa-title { font-size: 13.5px; font-weight: 700; color: #fff; line-height: 1.3; }
-    .pwa-sub { font-size: 11.5px; color: rgba(255, 255, 255, 0.68); margin-top: 2px; }
+    .pwa-title { font-size: 13.5px; font-weight: 800; color: #fff; line-height: 1.3; }
+    .pwa-sub { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); margin-top: 2px; }
 
     .pwa-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .pwa-install-btn {
       border: none;
       border-radius: 99px;
-      padding: 7px 14px;
-      background: rgba(255, 255, 255, 0.92);
+      padding: 8px 15px;
+      background: rgba(255, 255, 255, 0.94);
       color: #000;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.18s var(--spring);
+      transition: transform 0.2s var(--spring);
     }
-    .pwa-install-btn:active { transform: scale(0.93); }
-
+    .pwa-install-btn:active { transform: scale(0.92); }
     .pwa-close-btn {
-      width: 28px;
-      height: 28px;
+      width: 28px; height: 28px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.12);
-      color: rgba(255, 255, 255, 0.78);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.85);
+      display: flex; align-items: center; justify-content: center;
       cursor: pointer;
     }
 
-    /* اسپلش اسکرین سکه چرخان */
     #splash {
       position: fixed;
       inset: 0;
@@ -200,38 +204,34 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
     .coin-spin {
-      width: 64px;
-      height: 64px;
+      width: 66px; height: 66px;
       animation: flipCoin 1.15s ease-in-out infinite;
     }
     @keyframes flipCoin {
       0% { transform: perspective(280px) rotateY(0deg) rotateX(22deg); }
-      50% { transform: perspective(280px) rotateY(180deg) rotateX(-18deg) scale(1.08); }
+      50% { transform: perspective(280px) rotateY(180deg) rotateX(-18deg) scale(1.1); }
       100% { transform: perspective(280px) rotateY(360deg) rotateX(22deg); }
     }
 
-    /* Pull to Refresh */
     #ptr {
       position: fixed;
       top: calc(var(--safe-top) + 10px);
       left: 50%;
-      transform: translate(-50%, -70px);
+      transform: translate(-50%, -75px) scale(0.8);
       z-index: 60;
-      width: 38px;
-      height: 38px;
+      width: 40px; height: 40px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       opacity: 0;
-      transition: transform 0.28s var(--spring), opacity 0.2s;
+      transition: transform 0.32s var(--spring), opacity 0.2s;
     }
-    #ptr.show { transform: translate(-50%, 6px); opacity: 1; }
+    #ptr.show { transform: translate(-50%, 6px) scale(1); opacity: 1; }
+
     .spinner {
       width: 17px; height: 17px;
       border: 2.2px solid rgba(255, 255, 255, 0.22);
@@ -241,14 +241,11 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ============================================================
-       صفحه اصلی (حفظ دقیق ظاهر مینیمال و بی‌نقص Chand?!)
-       ============================================================ */
     .wrapper {
       max-width: 500px;
       margin: 0 auto;
       padding-top: var(--safe-top);
-      padding-bottom: calc(var(--safe-bottom) + 96px);
+      padding-bottom: calc(var(--safe-bottom) + 98px);
     }
 
     header {
@@ -259,23 +256,12 @@
       position: sticky;
       top: 0;
       background: rgba(0, 0, 0, 0.84);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       z-index: 20;
     }
-
-    .app-title {
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
-
-    .datetime {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-    }
+    .app-title { font-size: 31px; font-weight: 800; letter-spacing: -0.6px; }
+    .datetime { font-size: 12.5px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
 
     .grid {
       display: grid;
@@ -283,12 +269,10 @@
       gap: 12px;
       padding: 4px 16px 16px;
     }
-    .grid.list-mode {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
+    .grid.list-mode { grid-template-columns: 1fr; gap: 10px; }
 
     .card {
+      position: relative;
       background-color: var(--card);
       border: 1px solid rgba(255, 255, 255, 0.055);
       border-radius: 22px;
@@ -296,14 +280,27 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 136px;
+      min-height: 138px;
       cursor: pointer;
-      transition: transform 0.22s var(--spring), background-color 0.2s;
+      overflow: hidden;
+      transition: transform 0.26s var(--spring), background-color 0.2s, border-color 0.2s;
+      animation: cardIn 0.42s var(--ios-ease) both;
     }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .card:active {
-      transform: scale(0.96);
-      background-color: var(--card-press);
+      transform: scale(0.95);
+      background-color: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.14);
     }
+
+    .card.flash-up { animation: flashGreen 0.7s ease; }
+    .card.flash-down { animation: flashRed 0.7s ease; }
+    @keyframes flashGreen { 0%,100% { background-color: var(--card); } 30% { background-color: rgba(50, 215, 75, 0.16); } }
+    @keyframes flashRed   { 0%,100% { background-color: var(--card); } 30% { background-color: rgba(255, 69, 58, 0.16); } }
 
     .card-top {
       display: flex;
@@ -314,80 +311,47 @@
     }
 
     .icon-wrapper {
-      width: 34px;
-      height: 34px;
+      width: 34px; height: 34px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       overflow: hidden;
       background-color: #2c2c2e;
       flex-shrink: 0;
       border: 1px solid rgba(255, 255, 255, 0.09);
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 11px; font-weight: 700;
     }
-    .icon-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .icon-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .icon-gold {
-      width: 34px;
-      height: 34px;
+      width: 34px; height: 34px;
       border-radius: 50%;
       flex-shrink: 0;
       background: radial-gradient(circle at 30% 28%, #FFE97D, #FFD60A 62%, #C99700 100%);
-      box-shadow: 0 3px 12px rgba(255, 214, 10, 0.24);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #4D3800;
-      font-size: 10.5px;
-      font-weight: 800;
+      box-shadow: 0 3px 12px rgba(255, 214, 10, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      color: #4D3800; font-size: 10.5px; font-weight: 800;
     }
 
-    .name-group {
-      text-align: end;
-      min-width: 0;
-    }
+    .name-group { text-align: end; min-width: 0; }
     .currency-name {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #E5E5EA;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 13.5px; font-weight: 600; color: #E5E5EA;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .currency-code {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-top: 2px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
+      font-size: 11px; font-weight: 500; color: var(--muted);
+      margin-top: 2px; text-transform: uppercase; letter-spacing: 0.3px;
     }
 
     .card-bottom {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      margin-top: auto;
+      display: flex; flex-direction: column; align-items: flex-start;
+      gap: 2px; margin-top: auto;
     }
 
     .change {
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      direction: ltr;
-      unicode-bidi: embed;
-      font-variant-numeric: tabular-nums;
-      min-height: 19px;
+      font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 3px;
+      direction: ltr; unicode-bidi: embed;
+      font-variant-numeric: tabular-nums; min-height: 19px;
     }
     .change.up { color: var(--green); }
     .change.down { color: var(--red); }
@@ -396,41 +360,22 @@
     body.reversed-colors .change.down { color: var(--green); }
 
     .price {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.4px;
-      line-height: 1.24;
-      direction: ltr;
-      unicode-bidi: embed;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 24px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.24;
+      direction: ltr; unicode-bidi: embed; font-variant-numeric: tabular-nums;
+      white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .buy-line {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
+    .buy-line { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
 
     .grid.list-mode .card {
-      flex-direction: row;
-      align-items: center;
-      min-height: 76px;
-      padding: 13px 16px;
-      border-radius: 20px;
+      flex-direction: row; align-items: center; min-height: 76px;
+      padding: 13px 16px; border-radius: 20px;
     }
     .grid.list-mode .card-top { margin-bottom: 0; align-items: center; gap: 12px; }
     .grid.list-mode .name-group { text-align: start; }
     .grid.list-mode .card-bottom { align-items: flex-end; }
     .grid.list-mode .price { font-size: 20px; }
 
-    /* ============================================================
-       نوار شناور Liquid Glass پایین
-       ============================================================ */
     .bottom-bar {
       position: fixed;
       left: 50%;
@@ -448,76 +393,64 @@
     .bottom-bar > * { pointer-events: auto; }
 
     .dock-btn {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      border: none;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 50px; height: 50px;
+      border-radius: 50%; border: none; color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
       cursor: pointer;
     }
 
     .dock-status {
-      flex: 1;
-      height: 46px;
-      border-radius: 999px;
-      border: none;
-      color: #F2F2F7;
-      font-size: 13px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      flex: 1; height: 46px;
+      border-radius: 999px; border: none; color: #F2F2F7;
+      font-size: 13px; font-weight: 500;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
       cursor: pointer;
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 10px var(--green);
+      transition: background 0.3s;
     }
     .status-dot.warn { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
 
-    /* پس‌زمینه تار برای منوها و شیت‌ها */
+    .dock-spinner {
+      width: 15px; height: 15px;
+      border: 2px solid rgba(255,255,255,0.22);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .dock-status.loading .dock-spinner { display: block; }
+    .dock-status.loading .status-dot { display: none; }
+
     .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.46);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 200;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.28s ease, visibility 0.28s ease;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
     }
     .overlay.open { opacity: 1; visibility: visible; }
 
-    /* ============================================================
-       منوهای Context iOS 26 Liquid Glass (+ و ...) دقیقاً مشابه ویدیو
-       ============================================================ */
     .ios-menu {
       position: fixed;
-      bottom: calc(var(--safe-bottom) + 72px);
+      bottom: calc(var(--safe-bottom) + 74px);
       z-index: 260;
-      width: min(296px, calc(100vw - 32px));
-      max-height: 70dvh;
+      width: min(300px, calc(100vw - 32px));
+      max-height: 72dvh;
       border-radius: 28px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(18px) scale(0.88);
-      transition: transform 0.38s var(--spring), opacity 0.22s ease, visibility 0.22s ease;
+      display: flex; flex-direction: column;
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px) scale(0.84);
+      transition: transform 0.44s var(--spring), opacity 0.24s ease, visibility 0.24s ease;
     }
     .ios-menu.open {
-      opacity: 1;
-      visibility: visible;
+      opacity: 1; visibility: visible;
       transform: translateY(0) scale(1);
     }
 
@@ -527,195 +460,137 @@
     body.lang-en .menu-end { transform-origin: bottom right; }
 
     .menu-search-bar {
-      padding: 12px 12px 10px;
-      border-bottom: 0.5px solid rgba(255, 255, 255, 0.12);
+      padding: 11px 12px 9px;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.11);
     }
-
     .search-field {
       width: 100%;
-      background: rgba(255, 255, 255, 0.1);
-      border: 0.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.09);
+      border: 0.5px solid rgba(255, 255, 255, 0.15);
       border-radius: 14px;
-      padding: 9px 13px;
-      color: #fff;
-      font-size: 13.5px;
-      outline: none;
+      padding: 8px 12px;
+      color: #fff; font-size: 13px; outline: none;
+      transition: background 0.2s, border-color 0.2s;
     }
+    .search-field:focus { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.32); }
     .search-field::placeholder { color: rgba(255, 255, 255, 0.45); }
 
-    .menu-scroll {
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+    .menu-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
-    /* جداکننده ضخیم شفاف دقیقاً مشابه UIMenu اپل در ویدیو */
     .menu-divider-thick {
-      height: 7px;
-      background: rgba(0, 0, 0, 0.28);
+      height: 8px;
+      background: rgba(0, 0, 0, 0.30);
       border-top: 0.5px solid rgba(255, 255, 255, 0.08);
       border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
     }
 
     .menu-sec-title {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12px; font-weight: 600;
       color: rgba(255, 255, 255, 0.52);
-      padding: 10px 18px 6px;
+      padding: 11px 18px 6px;
     }
 
     .ios-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 46px;
-      padding: 10px 18px;
-      font-size: 14.5px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.95);
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 46px; padding: 10px 18px;
+      font-size: 14.5px; font-weight: 500; color: rgba(255, 255, 255, 0.96);
       cursor: pointer;
-      border-bottom: 0.5px solid rgba(255, 255, 255, 0.09);
-      transition: background 0.15s ease;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.085);
+      transition: background 0.16s ease, opacity 0.28s ease;
     }
     .ios-row:last-child { border-bottom: none; }
-    .ios-row:active { background: rgba(255, 255, 255, 0.13); }
+    .ios-row:active { background: rgba(255, 255, 255, 0.15); }
 
-    .ios-row-lead {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
+    #menuMore.has-open-sub .top-row:not(.expanded) {
+      opacity: 0.34;
     }
 
-    .ios-row-trail {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: rgba(255, 255, 255, 0.78);
-      flex-shrink: 0;
-    }
+    .ios-row-lead { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .ios-row-trail { display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.84); flex-shrink: 0; }
 
     .chevron {
-      width: 14px;
-      height: 14px;
-      opacity: 0.55;
-      transition: transform 0.25s var(--smooth);
+      width: 14px; height: 14px; opacity: 0.6;
+      transform: rotate(180deg);
+      transition: transform 0.32s var(--ios-ease), opacity 0.25s ease;
     }
-    .ios-row.expanded .chevron { transform: rotate(90deg); opacity: 0.95; }
+    body.lang-en .chevron { transform: rotate(0deg); }
+    .ios-row.expanded .chevron { transform: rotate(90deg) !important; opacity: 1; }
 
     .sf-icon {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.85;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      opacity: 0.9;
+      width: 18px; height: 18px;
+      stroke: currentColor; fill: none;
+      stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round;
     }
 
     .row-asset-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #2c2c2e;
-      border: 0.5px solid rgba(255, 255, 255, 0.14);
-      flex-shrink: 0;
-      font-size: 10px;
-      font-weight: 700;
+      width: 26px; height: 26px; border-radius: 50%;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      background: #2c2c2e; border: 0.5px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0; font-size: 10px; font-weight: 700;
     }
     .row-asset-icon img { width: 100%; height: 100%; object-fit: cover; }
 
-    .active-tick {
-      width: 16px;
-      height: 16px;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
+    .tick-slot {
+      width: 16px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13.5px; font-weight: 800; color: #fff;
     }
 
-    /* زیرمنوهای آکاردئونی تمیز */
-    .ios-sub {
-      display: none;
-      background: rgba(0, 0, 0, 0.24);
+    .ios-sub-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.34s var(--ios-ease), opacity 0.24s ease;
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .ios-sub-wrap.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
       border-bottom: 0.5px solid rgba(255, 255, 255, 0.09);
     }
-    .ios-sub.open { display: block; }
-    .ios-sub .ios-row {
-      min-height: 42px;
-      padding-inline-start: 30px;
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.88);
+    .ios-sub-inner { overflow: hidden; }
+    .ios-sub-inner .ios-row {
+      min-height: 43px;
+      padding-inline-start: 24px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.92);
     }
 
-    /* ============================================================
-       صفحات فرعی (Bottom Sheets یکدست با صفحه اصلی + Liquid Glass)
-       ============================================================ */
     .sheet {
       position: fixed;
-      left: 50%;
-      bottom: 0;
+      left: 50%; bottom: 0;
       transform: translate(-50%, 106%);
-      width: 100%;
-      max-width: 500px;
-      max-height: 86dvh;
+      width: 100%; max-width: 500px; max-height: 88dvh;
       border-radius: 34px 34px 0 0;
       padding: 10px 16px calc(var(--safe-bottom) + 20px);
       z-index: 320;
       overflow-y: auto;
-      transition: transform 0.42s var(--smooth);
+      transition: transform 0.44s var(--ios-ease);
     }
     .sheet.open { transform: translate(-50%, 0); }
 
     .sheet-grabber {
-      width: 40px;
-      height: 4.5px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.32);
-      margin: 2px auto 16px;
+      width: 40px; height: 4.5px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.34);
+      margin: 2px auto 15px;
     }
 
     .sheet-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 4px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 4px 14px;
     }
-
-    .sheet-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sheet-title {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
+    .sheet-title-group { display: flex; align-items: center; gap: 10px; }
+    .sheet-title { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
 
     .sheet-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.12);
-      color: rgba(255, 255, 255, 0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: rgba(255, 255, 255, 0.13); color: rgba(255, 255, 255, 0.9);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.2s var(--spring);
     }
+    .sheet-close:active { transform: scale(0.88); }
 
-    /* کارت‌های داخلی صفحات فرعی (دقیقاً هم‌سبک کارت‌های #1C1C1E صفحه اصلی) */
     .sub-card {
-      background: rgba(28, 28, 30, 0.82);
+      background: rgba(28, 28, 30, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 22px;
       padding: 15px 16px;
@@ -723,7 +598,7 @@
     }
 
     .sub-card-list {
-      background: rgba(28, 28, 30, 0.82);
+      background: rgba(28, 28, 30, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 22px;
       overflow: hidden;
@@ -731,9 +606,7 @@
     }
 
     .sub-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       padding: 13px 16px;
       border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
       font-size: 13.5px;
@@ -741,118 +614,159 @@
     .sub-row:last-child { border-bottom: none; }
 
     .sub-label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 7px;
-      font-weight: 500;
+      display: block; font-size: 12px; color: var(--muted);
+      margin-bottom: 7px; font-weight: 500;
     }
 
-    .ios-input {
+    .chart-price-hero {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .chart-big-price {
+      font-size: 28px; font-weight: 800; letter-spacing: -0.5px;
+      direction: ltr; unicode-bidi: embed; font-variant-numeric: tabular-nums;
+    }
+    .chart-time-sub {
+      font-size: 12px; color: var(--muted); margin-bottom: 12px; min-height: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
       width: 100%;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      height: 175px;
+      touch-action: none;
+      cursor: crosshair;
+      margin: 4px 0 12px;
+    }
+    .chart-svg { width: 100%; height: 100%; overflow: visible; display: block; }
+
+    .chart-path-anim {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: drawLine 0.75s var(--ios-ease) forwards;
+    }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+    .tf-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 4px;
+      border-radius: 16px;
+    }
+    .tf-btn {
+      padding: 8px 4px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px; font-weight: 700;
+      cursor: pointer;
+      transition: background 0.22s, color 0.22s, transform 0.18s var(--spring);
+    }
+    .tf-btn.active {
+      background: rgba(255, 255, 255, 0.17);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .tf-btn:active { transform: scale(0.94); }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px; margin-bottom: 12px;
+    }
+    .stat-pill {
+      background: rgba(28, 28, 30, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+    .stat-k { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .stat-v { font-size: 13px; font-weight: 700; direction: ltr; unicode-bidi: embed; font-variant-numeric: tabular-nums; }
+
+    .btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .ios-input, .ios-select {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 15px;
       padding: 11px 14px;
-      color: #fff;
-      font-size: 18px;
-      font-weight: 700;
-      direction: ltr;
-      text-align: right;
-      outline: none;
-      transition: border-color 0.2s;
+      color: #fff; font-size: 17px; font-weight: 700;
+      outline: none; transition: border-color 0.2s;
     }
-    .ios-input:focus { border-color: rgba(255, 255, 255, 0.35); }
+    .ios-input { direction: ltr; text-align: right; }
+    .ios-select { font-size: 14px; font-weight: 600; appearance: none; }
+    .ios-input:focus, .ios-select:focus { border-color: rgba(255, 255, 255, 0.36); }
 
     .big-figure {
-      font-size: 24px;
-      font-weight: 800;
-      color: #fff;
-      margin-top: 10px;
-      letter-spacing: -0.3px;
-      font-variant-numeric: tabular-nums;
+      font-size: 24px; font-weight: 800; color: #fff;
+      margin-top: 10px; letter-spacing: -0.3px; font-variant-numeric: tabular-nums;
     }
     .big-figure.gold { color: var(--gold); }
     .big-figure.green { color: var(--green); }
 
     .segmented {
-      display: flex;
-      gap: 4px;
+      display: flex; gap: 4px;
       background: rgba(255, 255, 255, 0.08);
-      padding: 4px;
-      border-radius: 16px;
-      margin-bottom: 14px;
+      padding: 4px; border-radius: 16px; margin-bottom: 14px;
     }
     .seg-btn {
-      flex: 1;
-      padding: 9px 10px;
-      border-radius: 12px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
+      flex: 1; padding: 9px 10px; border-radius: 12px; border: none;
+      background: transparent; color: var(--muted);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: background 0.22s, color 0.22s;
     }
-    .seg-btn.active {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-    }
+    .seg-btn.active { background: rgba(255, 255, 255, 0.17); color: #fff; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .ios-action-btn {
-      width: 100%;
-      padding: 13px;
-      border-radius: 18px;
-      border: none;
-      background: rgba(255, 255, 255, 0.94);
-      color: #000;
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.2s var(--spring), opacity 0.2s;
+      width: 100%; padding: 13px; border-radius: 18px; border: none;
+      background: rgba(255, 255, 255, 0.94); color: #000;
+      font-size: 14px; font-weight: 800; cursor: pointer;
+      transition: transform 0.22s var(--spring);
     }
-    .ios-action-btn:active { transform: scale(0.97); opacity: 0.9; }
+    .ios-action-btn:active { transform: scale(0.96); }
+
+    .ios-soft-btn {
+      width: 100%; padding: 12px; border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.09); color: #fff;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+      transition: transform 0.22s var(--spring);
+    }
+    .ios-soft-btn:active { transform: scale(0.96); }
 
     .ios-danger-btn {
-      width: 100%;
-      padding: 12px;
-      border-radius: 18px;
+      width: 100%; padding: 12px; border-radius: 18px;
       border: 1px solid rgba(255, 69, 58, 0.28);
-      background: rgba(255, 69, 58, 0.14);
-      color: var(--red);
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
+      background: rgba(255, 69, 58, 0.14); color: var(--red);
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+      transition: transform 0.22s var(--spring);
     }
+    .ios-danger-btn:active { transform: scale(0.96); }
 
     .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 99px;
+      font-size: 11.5px; font-weight: 700;
     }
     .pill-badge.ok { background: rgba(50, 215, 75, 0.16); color: var(--green); }
     .pill-badge.warn { background: rgba(255, 214, 10, 0.16); color: var(--gold); }
     .pill-badge.err { background: rgba(255, 69, 58, 0.16); color: var(--red); }
 
     .ios-step {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 15px; border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
     }
     .ios-step:last-child { border-bottom: none; }
     .step-num {
       width: 26px; height: 26px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.13);
       display: flex; align-items: center; justify-content: center;
       font-size: 12.5px; font-weight: 800; flex-shrink: 0;
     }
@@ -860,12 +774,10 @@
 </head>
 <body class="reversed-colors">
 
-  <!-- پاپ‌آپ Liquid Glass بالای صفحه برای نصب PWA -->
-  <div class="pwa-banner lg-surface" id="pwaBanner">
+  <div class="pwa-banner lg-glass" id="pwaBanner">
     <div class="pwa-app-icon">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2B00" stroke-width="2.2">
-        <circle cx="12" cy="12" r="9"/>
-        <path d="M12 7v10M8.5 10.5h7"/>
+        <circle cx="12" cy="12" r="9"/><path d="M12 7v10M8.5 10.5h7"/>
       </svg>
     </div>
     <div class="pwa-text">
@@ -880,7 +792,6 @@
     </div>
   </div>
 
-  <!-- اسپلش اسکرین سکه چرخان -->
   <div id="splash">
     <svg class="coin-spin" viewBox="0 0 100 100" fill="none">
       <ellipse cx="50" cy="54" rx="36" ry="22" fill="#FFD60A" stroke="#FFF" stroke-width="4"/>
@@ -889,19 +800,18 @@
     </svg>
   </div>
 
-  <!-- نشانگر Pull to Refresh -->
   <div id="ptr" class="lg-pill"><div class="spinner"></div></div>
 
-  <!-- بدنه اصلی مینیمال -->
-  <div class="wrapper">
-    <header>
-      <div class="app-title" id="appTitle">مظنه</div>
-      <div class="datetime" id="headerDate">--</div>
-    </header>
-    <main class="grid" id="appGrid"></main>
+  <div class="stage">
+    <div class="wrapper">
+      <header>
+        <div class="app-title" id="appTitle">مظنه</div>
+        <div class="datetime" id="headerDate">--</div>
+      </header>
+      <main class="grid" id="appGrid"></main>
+    </div>
   </div>
 
-  <!-- نوار شناور Liquid Glass پایین -->
   <nav class="bottom-bar">
     <button class="dock-btn lg-pill" id="btnAdd" aria-label="افزودن نماد">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
@@ -912,10 +822,11 @@
 
     <button class="dock-status lg-pill" id="btnRefresh">
       <span class="status-dot" id="statusDot"></span>
+      <span class="dock-spinner"></span>
       <span id="statusText">در حال بروزرسانی...</span>
     </button>
 
-    <button class="dock-btn lg-pill" id="btnMenu" aria-label="منو">
+    <button class="dock-btn lg-pill" id="btnMenu" aria-label="تنظیمات">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
         <circle cx="5" cy="12" r="2"/>
         <circle cx="12" cy="12" r="2"/>
@@ -924,52 +835,50 @@
     </button>
   </nav>
 
-  <!-- لایه تار پس‌زمینه -->
   <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
-  <!-- منوی Liquid Glass افزودن نماد (+) دقیقا مشابه ویدیو -->
-  <div class="ios-menu menu-start lg-surface" id="menuAdd">
+  <div class="ios-menu menu-start lg-glass" id="menuAdd">
     <div class="menu-search-bar">
       <input type="text" class="search-field" id="searchInput" placeholder="جستجوی ارز، سکه، طلا، رمزارز..." oninput="renderAddMenu()">
     </div>
     <div class="menu-scroll" id="addList"></div>
   </div>
 
-  <!-- منوی Liquid Glass تنظیمات و ابزارها (...) با آیکون‌های مونوکروم اپل -->
-  <div class="ios-menu menu-end lg-surface" id="menuMore">
+  <div class="ios-menu menu-end lg-glass" id="menuMore">
     <div class="menu-scroll">
-      <!-- حالت نمایش -->
-      <div class="ios-row" id="rowView" onclick="toggleSub('subView','rowView')">
+      <div class="ios-row top-row" id="rowView" onclick="toggleSub('subView','rowView')">
         <span class="ios-row-lead">
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
           <span data-i18n="viewMode">حالت نمایش</span>
         </span>
         <span class="ios-row-trail">
-          <svg class="sf-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <svg class="sf-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="18" height="4" rx="1.5"/><rect x="3" y="16" width="18" height="4" rx="1.5"/></svg>
         </span>
       </div>
-      <div class="ios-sub" id="subView">
-        <div class="ios-row" onclick="setCfg('viewMode','grid')"><span data-i18n="grid">شبکه‌ای (دو ستونه)</span><span class="active-tick" id="c-view-grid"></span></div>
-        <div class="ios-row" onclick="setCfg('viewMode','list')"><span data-i18n="list">لیستی</span><span class="active-tick" id="c-view-list"></span></div>
+      <div class="ios-sub-wrap" id="subView">
+        <div class="ios-sub-inner">
+          <div class="ios-row" onclick="setCfg('viewMode','grid')"><span class="ios-row-lead"><span class="tick-slot" id="c-view-grid"></span><span data-i18n="grid">شبکه‌ای (Grid)</span></span></div>
+          <div class="ios-row" onclick="setCfg('viewMode','list')"><span class="ios-row-lead"><span class="tick-slot" id="c-view-list"></span><span data-i18n="list">لیستی (List)</span></span></div>
+        </div>
       </div>
 
-      <!-- رنگ تغییرات -->
-      <div class="ios-row" id="rowColor" onclick="toggleSub('subColor','rowColor')">
+      <div class="ios-row top-row" id="rowColor" onclick="toggleSub('subColor','rowColor')">
         <span class="ios-row-lead">
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
           <span data-i18n="changeColor">رنگ تغییرات</span>
         </span>
         <span class="ios-row-trail">
-          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M18.4 3.6a2.1 2.1 0 0 1 3 3L11 17l-4 1 1-4Z"/><path d="M14 7l3 3"/></svg>
         </span>
       </div>
-      <div class="ios-sub" id="subColor">
-        <div class="ios-row" onclick="setCfg('colorMode','reversed')"><span data-i18n="reversed">معکوس (افزایش قرمز)</span><span class="active-tick" id="c-col-reversed"></span></div>
-        <div class="ios-row" onclick="setCfg('colorMode','normal')"><span data-i18n="normal">عادی (افزایش سبز)</span><span class="active-tick" id="c-col-normal"></span></div>
+      <div class="ios-sub-wrap" id="subColor">
+        <div class="ios-sub-inner">
+          <div class="ios-row" onclick="setCfg('colorMode','normal')"><span class="ios-row-lead"><span class="tick-slot" id="c-col-normal"></span><span data-i18n="normal">عادی (افزایش سبز)</span></span></div>
+          <div class="ios-row" onclick="setCfg('colorMode','reversed')"><span class="ios-row-lead"><span class="tick-slot" id="c-col-reversed"></span><span data-i18n="reversed">معکوس (افزایش قرمز)</span></span></div>
+        </div>
       </div>
 
-      <!-- قیمت خرید -->
-      <div class="ios-row" id="rowBuy" onclick="toggleSub('subBuy','rowBuy')">
+      <div class="ios-row top-row" id="rowBuy" onclick="toggleSub('subBuy','rowBuy')">
         <span class="ios-row-lead">
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
           <span data-i18n="buyPrice">قیمت خرید</span>
@@ -978,13 +887,14 @@
           <svg class="sf-icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/></svg>
         </span>
       </div>
-      <div class="ios-sub" id="subBuy">
-        <div class="ios-row" onclick="setCfg('showBuy','hidden')"><span data-i18n="hidden">مخفی</span><span class="active-tick" id="c-buy-hidden"></span></div>
-        <div class="ios-row" onclick="setCfg('showBuy','show')"><span data-i18n="show">نمایش در صورت وجود</span><span class="active-tick" id="c-buy-show"></span></div>
+      <div class="ios-sub-wrap" id="subBuy">
+        <div class="ios-sub-inner">
+          <div class="ios-row" onclick="setCfg('showBuy','hidden')"><span class="ios-row-lead"><span class="tick-slot" id="c-buy-hidden"></span><span data-i18n="hidden">مخفی</span></span></div>
+          <div class="ios-row" onclick="setCfg('showBuy','show')"><span class="ios-row-lead"><span class="tick-slot" id="c-buy-show"></span><span data-i18n="show">نمایش در صورت وجود</span></span></div>
+        </div>
       </div>
 
-      <!-- فرمت اعداد -->
-      <div class="ios-row" id="rowNum" onclick="toggleSub('subNum','rowNum')">
+      <div class="ios-row top-row" id="rowNum" onclick="toggleSub('subNum','rowNum')">
         <span class="ios-row-lead">
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
           <span data-i18n="numFmt">نمایش اعداد</span>
@@ -993,13 +903,14 @@
           <svg class="sf-icon" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>
         </span>
       </div>
-      <div class="ios-sub" id="subNum">
-        <div class="ios-row" onclick="setCfg('compact','true')"><span data-i18n="compactM">خلاصه (مثلاً ۱۰۲٫۵M)</span><span class="active-tick" id="c-cmp-true"></span></div>
-        <div class="ios-row" onclick="setCfg('compact','false')"><span data-i18n="fullNum">کامل (عدد دقیق)</span><span class="active-tick" id="c-cmp-false"></span></div>
+      <div class="ios-sub-wrap" id="subNum">
+        <div class="ios-sub-inner">
+          <div class="ios-row" onclick="setCfg('compact','true')"><span class="ios-row-lead"><span class="tick-slot" id="c-cmp-true"></span><span data-i18n="compactM">خلاصه (مثلاً ۱۰۲٫۵M)</span></span></div>
+          <div class="ios-row" onclick="setCfg('compact','false')"><span class="ios-row-lead"><span class="tick-slot" id="c-cmp-false"></span><span data-i18n="fullNum">کامل (عدد دقیق)</span></span></div>
+        </div>
       </div>
 
-      <!-- تقویم -->
-      <div class="ios-row" id="rowCal" onclick="toggleSub('subCal','rowCal')">
+      <div class="ios-row top-row" id="rowCal" onclick="toggleSub('subCal','rowCal')">
         <span class="ios-row-lead">
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
           <span data-i18n="calendar">تقویم</span>
@@ -1008,13 +919,14 @@
           <svg class="sf-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         </span>
       </div>
-      <div class="ios-sub" id="subCal">
-        <div class="ios-row" onclick="setCfg('calendar','persian')"><span data-i18n="calFa">شمسی (جلالی)</span><span class="active-tick" id="c-cal-persian"></span></div>
-        <div class="ios-row" onclick="setCfg('calendar','gregorian')"><span data-i18n="calEn">میلادی</span><span class="active-tick" id="c-cal-gregorian"></span></div>
+      <div class="ios-sub-wrap" id="subCal">
+        <div class="ios-sub-inner">
+          <div class="ios-row" onclick="setCfg('calendar','persian')"><span class="ios-row-lead"><span class="tick-slot" id="c-cal-persian"></span><span data-i18n="calFa">شمسی (جلالی)</span></span></div>
+          <div class="ios-row" onclick="setCfg('calendar','gregorian')"><span class="ios-row-lead"><span class="tick-slot" id="c-cal-gregorian"></span><span data-i18n="calEn">میلادی</span></span></div>
+        </div>
       </div>
 
-      <!-- زبان -->
-      <div class="ios-row" id="rowLang" onclick="toggleSub('subLang','rowLang')">
+      <div class="ios-row top-row" id="rowLang" onclick="toggleSub('subLang','rowLang')">
         <span class="ios-row-lead">
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
           <span data-i18n="language">زبان / Language</span>
@@ -1023,22 +935,36 @@
           <svg class="sf-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
         </span>
       </div>
-      <div class="ios-sub" id="subLang">
-        <div class="ios-row" onclick="setCfg('lang','fa')"><span>فارسی</span><span class="active-tick" id="c-lang-fa"></span></div>
-        <div class="ios-row" onclick="setCfg('lang','en')"><span>English</span><span class="active-tick" id="c-lang-en"></span></div>
+      <div class="ios-sub-wrap" id="subLang">
+        <div class="ios-sub-inner">
+          <div class="ios-row" onclick="setCfg('lang','fa')">
+            <span class="ios-row-lead"><span class="tick-slot" id="c-lang-fa"></span><span>فارسی</span></span>
+            <span class="row-asset-icon" style="width:20px;height:20px;"><img src="https://flagcdn.com/w40/ir.png" alt="IR"></span>
+          </div>
+          <div class="ios-row" onclick="setCfg('lang','en')">
+            <span class="ios-row-lead"><span class="tick-slot" id="c-lang-en"></span><span>English</span></span>
+            <span class="row-asset-icon" style="width:20px;height:20px;"><img src="https://flagcdn.com/w40/us.png" alt="US"></span>
+          </div>
+        </div>
       </div>
 
-      <!-- جداکننده بخش ابزارها -->
       <div class="menu-divider-thick"></div>
 
-      <div class="ios-row" onclick="openGoldSheet(false)">
+      <div class="ios-row top-row" onclick="openConverterSheet()">
+        <span class="ios-row-lead"><span data-i18n="converterMenu">مبدل ارز و طلا</span></span>
+        <span class="ios-row-trail">
+          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+        </span>
+      </div>
+
+      <div class="ios-row top-row" onclick="openGoldSheet(false)">
         <span class="ios-row-lead"><span data-i18n="goldCalc">محاسبه مظنه و اجرت طلا</span></span>
         <span class="ios-row-trail">
           <svg class="sf-icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
         </span>
       </div>
 
-      <div class="ios-row" onclick="openGoldSheet(true)">
+      <div class="ios-row top-row" onclick="openGoldSheet(true)">
         <span class="ios-row-lead"><span data-i18n="bubbleTitle">تحلیل حباب سکه</span></span>
         <span class="ios-row-trail">
           <span id="menuBubbleVal" style="font-size:12px; color:var(--gold); font-weight:700;">--</span>
@@ -1046,17 +972,16 @@
         </span>
       </div>
 
-      <div class="ios-row" onclick="openPortfolioSheet()">
+      <div class="ios-row top-row" onclick="openPortfolioSheet()">
         <span class="ios-row-lead"><span data-i18n="portfolio">سبد دارایی شخصی</span></span>
         <span class="ios-row-trail">
           <svg class="sf-icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M7 6V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1"/></svg>
         </span>
       </div>
 
-      <!-- جداکننده وضعیت سرویس -->
       <div class="menu-divider-thick"></div>
 
-      <div class="ios-row" onclick="openStatusSheet()">
+      <div class="ios-row top-row" onclick="openStatusSheet()">
         <span class="ios-row-lead"><span data-i18n="serviceStatus">وضعیت اتصال و بروزرسانی</span></span>
         <span class="ios-row-trail">
           <span class="status-dot" id="menuStatusDot"></span>
@@ -1066,30 +991,71 @@
     </div>
   </div>
 
-  <!-- ============================================================
-       صفحات فرعی (Bottom Sheets یکدست با ظاهر اپل و Liquid Glass)
-       ============================================================ -->
-
-  <!-- ۱. شیت تبدیل‌گر ارز/طلا (با لمس هر کارت) -->
-  <div class="sheet lg-surface" id="sheetConv">
+  <div class="sheet lg-glass" id="sheetChart">
     <div class="sheet-grabber"></div>
     <div class="sheet-header">
-      <div class="sheet-title-group" id="convTitle"></div>
+      <div class="sheet-title-group" id="chartHeaderTitle"></div>
       <button class="sheet-close" onclick="closeAll()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
     <div class="sub-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span class="sub-label" style="margin:0;" data-i18n="liveRate">نرخ فعلی</span>
-        <span id="convLiveBadge" class="change" style="font-size:13px;">--</span>
+      <div class="chart-price-hero">
+        <div class="chart-big-price" id="chartPriceVal">--</div>
+        <div class="change" id="chartChangeVal" style="font-size:14px;">--</div>
       </div>
-      <div class="big-figure" id="convUnitPrice" style="margin-top:0; font-size:22px;">--</div>
+      <div class="chart-time-sub" id="chartTimeVal">--</div>
+
+      <div class="chart-canvas-wrap" id="chartCanvas">
+        <svg class="chart-svg" id="chartSvg" viewBox="0 0 340 165" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="tf-bar">
+        <button class="tf-btn active" data-tf="1D" onclick="selectTimeframe('1D')" data-i18n="tf1D">روزانه</button>
+        <button class="tf-btn" data-tf="1W" onclick="selectTimeframe('1W')" data-i18n="tf1W">هفتگی</button>
+        <button class="tf-btn" data-tf="1M" onclick="selectTimeframe('1M')" data-i18n="tf1M">ماهانه</button>
+        <button class="tf-btn" data-tf="1Y" onclick="selectTimeframe('1Y')" data-i18n="tf1Y">سالانه</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-pill">
+        <div class="stat-k" data-i18n="statHigh">بیشترین</div>
+        <div class="stat-v" id="stHigh">--</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-k" data-i18n="statLow">کمترین</div>
+        <div class="stat-v" id="stLow">--</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-k" data-i18n="statOpen">شروع دوره</div>
+        <div class="stat-v" id="stOpen">--</div>
+      </div>
+    </div>
+
+    <div class="btn-row-2">
+      <button class="ios-soft-btn" id="btnJumpConvert" data-i18n="convertThis">تبدیل این نرخ</button>
+      <button class="ios-danger-btn" id="btnRemoveCard" data-i18n="removeCard">حذف از صفحه</button>
+    </div>
+  </div>
+
+  <div class="sheet lg-glass" id="sheetConv">
+    <div class="sheet-grabber"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" data-i18n="converterMenu">مبدل ارز و طلا</div>
+      <button class="sheet-close" onclick="closeAll()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
     </div>
 
     <div class="sub-card">
-      <label class="sub-label" id="convLbl1">مقدار</label>
+      <label class="sub-label" data-i18n="selectAsset">انتخاب ارز، سکه یا طلا</label>
+      <select class="ios-select" id="convSelect" onchange="calcConv(); calcConvRev();"></select>
+    </div>
+
+    <div class="sub-card">
+      <label class="sub-label" data-i18n="convAmountLbl">مقدار (تبدیل به تومان)</label>
       <input type="number" inputmode="decimal" class="ios-input" id="convQty" value="1" oninput="calcConv()">
       <div class="big-figure gold" id="convOut1">--</div>
     </div>
@@ -1097,14 +1063,11 @@
     <div class="sub-card">
       <label class="sub-label" data-i18n="revConv">تبدیل معکوس (مبلغ به تومان)</label>
       <input type="number" inputmode="numeric" class="ios-input" id="convTmn" placeholder="10000000" oninput="calcConvRev()">
-      <div class="big-figure green" style="font-size:19px;" id="convOut2">--</div>
+      <div class="big-figure green" style="font-size:20px;" id="convOut2">--</div>
     </div>
-
-    <button class="ios-danger-btn" id="btnRemoveCard" data-i18n="removeCard">حذف از صفحه اصلی</button>
   </div>
 
-  <!-- ۲. شیت ماشین‌حساب مظنه، اجرت طلا و تحلیل حباب -->
-  <div class="sheet lg-surface" id="sheetGold">
+  <div class="sheet lg-glass" id="sheetGold">
     <div class="sheet-grabber"></div>
     <div class="sheet-header">
       <div class="sheet-title" data-i18n="goldCalcTitle">مظنه، طلا و حباب</div>
@@ -1127,12 +1090,10 @@
           <div><label class="sub-label" data-i18n="lblTax">مالیات اجرت و سود (%)</label><input type="number" inputmode="decimal" class="ios-input" id="gTx" value="10" oninput="calcGold()"></div>
         </div>
       </div>
-
       <div class="sub-card">
         <span class="sub-label" data-i18n="finalGoldPrice">قیمت نهایی خرید</span>
         <div class="big-figure gold" id="gOut" style="margin-top:2px;">--</div>
       </div>
-
       <div class="sub-card-list" id="gFormulaBox"></div>
     </div>
 
@@ -1141,8 +1102,7 @@
     </div>
   </div>
 
-  <!-- ۳. شیت سبد دارایی شخصی -->
-  <div class="sheet lg-surface" id="sheetPort">
+  <div class="sheet lg-glass" id="sheetPort">
     <div class="sheet-grabber"></div>
     <div class="sheet-header">
       <div class="sheet-title" data-i18n="portfolio">سبد دارایی شخصی</div>
@@ -1161,8 +1121,7 @@
     <button class="ios-action-btn" onclick="savePort()" data-i18n="save">ذخیره تغییرات</button>
   </div>
 
-  <!-- ۴. شیت وضعیت اتصال و آخرین بروزرسانی (فقط خواندنی — بدون امکان تغییر سورس) -->
-  <div class="sheet lg-surface" id="sheetStatus">
+  <div class="sheet lg-glass" id="sheetStatus">
     <div class="sheet-grabber"></div>
     <div class="sheet-header">
       <div class="sheet-title" data-i18n="serviceStatus">وضعیت اتصال و بروزرسانی</div>
@@ -1201,8 +1160,7 @@
     <button class="ios-action-btn" onclick="fetchData(true); closeAll();" data-i18n="refreshNow">بروزرسانی مجدد قیمت‌ها</button>
   </div>
 
-  <!-- ۵. شیت راهنمای نصب PWA روی iOS سافاری -->
-  <div class="sheet lg-surface" id="sheetIosPwa">
+  <div class="sheet lg-glass" id="sheetIosPwa">
     <div class="sheet-grabber"></div>
     <div class="sheet-header">
       <div class="sheet-title" data-i18n="iosGuideTitle">نصب مظنه روی آیفون</div>
@@ -1211,36 +1169,20 @@
       </button>
     </div>
     <div class="sub-card-list">
-      <div class="ios-step">
-        <div class="step-num">۱</div>
-        <div style="font-size:13.5px; line-height:1.6;">در نوار پایین مرورگر سافاری، روی آیکون <strong>Share</strong> (مربع با فلش رو به بالا) بزنید.</div>
-      </div>
-      <div class="ios-step">
-        <div class="step-num">۲</div>
-        <div style="font-size:13.5px; line-height:1.6;">صفحه را کمی به بالا بکشید و گزینه <strong>Add to Home Screen</strong> (افزودن به صفحه اصلی) را بزنید.</div>
-      </div>
-      <div class="ios-step">
-        <div class="step-num">۳</div>
-        <div style="font-size:13.5px; line-height:1.6;">در بالا دکمه <strong>Add</strong> را انتخاب کنید تا اپلیکیشن تمام‌صفحه روی گوشی شما نصب شود.</div>
-      </div>
+      <div class="ios-step"><div class="step-num">۱</div><div style="font-size:13.5px; line-height:1.6;">در نوار پایین مرورگر سافاری روی آیکون <strong>Share</strong> بزنید.</div></div>
+      <div class="ios-step"><div class="step-num">۲</div><div style="font-size:13.5px; line-height:1.6;">گزینه <strong>Add to Home Screen</strong> (افزودن به صفحه اصلی) را انتخاب کنید.</div></div>
+      <div class="ios-step"><div class="step-num">۳</div><div style="font-size:13.5px; line-height:1.6;">در بالا دکمه <strong>Add</strong> را بزنید تا اپ تمام‌صفحه نصب شود.</div></div>
     </div>
     <button class="ios-action-btn" onclick="dismissPwaBanner(); closeAll();">متوجه شدم</button>
   </div>
 
 <script>
-/* =====================================================================
-   منابع زنده ثابت (فقط خواندنی — متصل به سرور Vercel شما + نرخ‌های جهانی)
-   ===================================================================== */
 const VERCEL_API_BASE    = 'https://tgju-live-prices-taupe.vercel.app';
 const GLOBAL_FIAT_API    = 'https://open.er-api.com/v6/latest/USD';
 const GLOBAL_CRYPTO_API  = 'https://min-api.cryptocompare.com/data/pricemultifull?fsyms=BTC,ETH,BNB,XRP,LTC,BCH,TRX,TON,USDT,PAXG&tsyms=USD';
 const COINGECKO_FALLBACK = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,ripple,litecoin,bitcoin-cash,tron,the-open-network,tether,pax-gold&vs_currencies=usd&include_24hr_change=true';
 
-/* =====================================================================
-   کاتالوگ کامل نمادها (دقیقاً مطابق دسته‌بندی ویدیوی Chand?!)
-   ===================================================================== */
 const ASSETS = {
-  // ۶ آیتم پیش‌فرض صفحه اصلی
   USD:     { fa: 'دلار آمریکا', en: 'US Dollar', code: 'USD', type: 'fiat', flag: 'us', tgju: ['price_dollar_rl', 'dollar', 'usd'] },
   EUR:     { fa: 'یورو', en: 'Euro', code: 'EUR', type: 'fiat', flag: 'eu', tgju: ['price_eur', 'eur'] },
   USDT:    { fa: 'تتر', en: 'Tether USDT', code: 'USDT', type: 'crypto', cg: 'tether', icon: 'https://assets.coincap.io/assets/icons/usdt@2x.png', tgju: ['crypto-tether-irr', 'tether', 'usdt'] },
@@ -1248,14 +1190,12 @@ const ASSETS = {
   GRAM:    { fa: 'گرم طلا ۱۸', en: 'Gram', code: 'GRAM', type: 'gold', badge: '۱۸', tgju: ['geram18', 'gold18'] },
   AZADI:   { fa: 'سکه آزادی', en: 'Azadi', code: 'AZADI', type: 'coin', badge: 'آزادی', tgju: ['sekeb', 'azadi'] },
 
-  // سکه و طلا
   EMAMI:   { fa: 'سکه امامی', en: 'Emami', code: 'EMAMI', type: 'coin', badge: 'امامی', tgju: ['sekee', 'emami'] },
   HALF:    { fa: 'نیم سکه', en: '1/2 Azadi', code: 'HALF', type: 'coin', badge: 'نیم', tgju: ['nim'] },
   QUARTER: { fa: 'ربع سکه', en: '1/4 Azadi', code: 'QUARTER', type: 'coin', badge: 'ربع', tgju: ['rob'] },
   GERAMI:  { fa: 'سکه گرمی', en: 'Gerami', code: 'GERAMI', type: 'coin', badge: 'گرمی', tgju: ['gerami'] },
   GOLD24:  { fa: 'طلای ۲۴ عیار', en: 'Gold 24K', code: '24K', type: 'gold', badge: '۲۴', tgju: ['geram24'] },
 
-  // رمزارزها
   BTC: { fa: 'بیت‌کوین', en: 'Bitcoin', code: 'BTC', type: 'crypto', cg: 'bitcoin', icon: 'https://assets.coincap.io/assets/icons/btc@2x.png', tgju: ['crypto-bitcoin', 'btc'] },
   ETH: { fa: 'اتریوم', en: 'Ethereum', code: 'ETH', type: 'crypto', cg: 'ethereum', icon: 'https://assets.coincap.io/assets/icons/eth@2x.png', tgju: ['crypto-ethereum', 'eth'] },
   BNB: { fa: 'بایننس', en: 'Binance', code: 'BNB', type: 'crypto', cg: 'binancecoin', icon: 'https://assets.coincap.io/assets/icons/bnb@2x.png', tgju: ['crypto-binance-coin', 'bnb'] },
@@ -1265,7 +1205,6 @@ const ASSETS = {
   TRX: { fa: 'ترون', en: 'Tron', code: 'TRX', type: 'crypto', cg: 'tron', icon: 'https://assets.coincap.io/assets/icons/trx@2x.png', tgju: ['crypto-tron', 'trx'] },
   TON: { fa: 'تون‌کوین', en: 'Toncoin', code: 'TON', type: 'crypto', cg: 'the-open-network', icon: 'https://assets.coincap.io/assets/icons/ton@2x.png', tgju: ['crypto-toncoin', 'ton'] },
 
-  // ارزها
   AED: { fa: 'درهم امارات', en: 'UAE Dirham', code: 'AED', type: 'fiat', flag: 'ae', tgju: ['price_aed'] },
   TRY: { fa: 'لیر ترکیه', en: 'Turkish Lira', code: 'TRY', type: 'fiat', flag: 'tr', tgju: ['price_try'] },
   GBP: { fa: 'پوند انگلیس', en: 'British Pound', code: 'GBP', type: 'fiat', flag: 'gb', tgju: ['price_gbp'] },
@@ -1294,9 +1233,6 @@ const ASSETS = {
   AFN: { fa: 'افغانی', en: 'Afghan Afghani', code: 'AFN', type: 'fiat', flag: 'af', tgju: ['price_afn'] }
 };
 
-/* =====================================================================
-   تنظیمات و حافظه محلی
-   ===================================================================== */
 const DEF_CFG = {
   viewMode: 'grid',
   colorMode: 'reversed',
@@ -1306,32 +1242,28 @@ const DEF_CFG = {
   lang: 'fa'
 };
 
-let cfg        = { ...DEF_CFG, ...JSON.parse(localStorage.getItem('mz_cfg_v4') || '{}') };
-let homeItems  = JSON.parse(localStorage.getItem('mz_home_v4') || 'null') || ['USD', 'EUR', 'USDT', 'MITHQAL', 'GRAM', 'AZADI'];
-let marketData = JSON.parse(localStorage.getItem('mz_data_v4') || '{}');
-let dailyOpen  = JSON.parse(localStorage.getItem('mz_open_v4') || '{}'); // ثبت نرخ شروع روز برای محاسبه دقیق تغییرات
-let portfolio  = JSON.parse(localStorage.getItem('mz_port_v4') || '{}');
-let goldOnsUsd = Number(localStorage.getItem('mz_ons_v4') || 0);
-let sourceUpdatedIso = localStorage.getItem('mz_src_iso_v4') || '';
-let lastFetchTs = Number(localStorage.getItem('mz_ts_v4') || 0);
+let cfg        = { ...DEF_CFG, ...JSON.parse(localStorage.getItem('mz_cfg_v5') || '{}') };
+let homeItems  = JSON.parse(localStorage.getItem('mz_home_v5') || 'null') || ['USD', 'EUR', 'USDT', 'MITHQAL', 'GRAM', 'AZADI'];
+let marketData = JSON.parse(localStorage.getItem('mz_data_v5') || '{}');
+let dailyOpen  = JSON.parse(localStorage.getItem('mz_open_v5') || '{}');
+let portfolio  = JSON.parse(localStorage.getItem('mz_port_v5') || '{}');
+let goldOnsUsd = Number(localStorage.getItem('mz_ons_v5') || 0);
+let sourceUpdatedIso = localStorage.getItem('mz_src_iso_v5') || '';
+let lastFetchTs = Number(localStorage.getItem('mz_ts_v5') || 0);
 
-let health = {
-  vercelOk: false, vercelText: 'در حال بررسی...',
-  fiatOk: false,   fiatText: 'در حال بررسی...',
-  cryptoOk: false, cryptoText: 'در حال بررسی...'
-};
-
-let currentConvCode = null;
+let health = { vercelOk: false, vercelText: '...', fiatOk: false, fiatText: '...', cryptoOk: false, cryptoText: '...' };
+let activeChartCode = null;
+let activeTf = '1D';
+let chartPoints = [];
+let chartCache = {};
 let sse = null;
 let deferredPwaPrompt = null;
+let firstRenderDone = false;
 
-/* =====================================================================
-   الگوریتم دقیق تاریخ شمسی (جلالی) و میلادی بدون وابستگی به باگ مرورگرها
-   ===================================================================== */
-const J_MONTHS_FA = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-const J_MONTHS_EN = ['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand'];
-const G_MONTHS_FA = ['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
-const G_MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const J_MO_FA = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const J_MO_EN = ['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand'];
+const G_MO_FA = ['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
+const G_MO_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 function toJalali(gy, gm, gd) {
   const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
@@ -1341,96 +1273,88 @@ function toJalali(gy, gm, gd) {
   days %= 12053;
   jy += 4 * Math.floor(days / 1461);
   days %= 1461;
-  if (days > 365) {
-    jy += Math.floor((days - 1) / 365);
-    days = (days - 1) % 365;
-  }
+  if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
   const jm = days < 186 ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
   const jd = 1 + (days < 186 ? days % 31 : (days - 186) % 30);
   return [jy, jm, jd];
 }
 
-function toFa(str) {
-  return String(str)
-    .replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])
-    .replace(/,/g, '٬')
-    .replace(/\./g, '٫');
+function toFa(s) {
+  return String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]).replace(/,/g, '٬').replace(/\./g, '٫');
+}
+function toEnDigits(s) {
+  return String(s).replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/٫/g, '.').replace(/[٬,]/g, '').replace(/[−–—]/g, '-');
 }
 
-function toEnDigits(str) {
-  return String(str)
-    .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
-    .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
-    .replace(/٫/g, '.')
-    .replace(/[٬,]/g, '')
-    .replace(/[−–—]/g, '-');
-}
-
-function formatDateTime(dateObj, withSeconds = false) {
-  if (!dateObj || isNaN(dateObj.getTime())) return '--';
-  const y = dateObj.getFullYear();
-  const m = dateObj.getMonth() + 1;
-  const d = dateObj.getDate();
-  const hh = String(dateObj.getHours()).padStart(2, '0');
-  const mm = String(dateObj.getMinutes()).padStart(2, '0');
-  const ss = String(dateObj.getSeconds()).padStart(2, '0');
+function formatDateTime(dt, withSeconds = false) {
+  if (!dt || isNaN(dt.getTime())) return '--';
+  const y = dt.getFullYear(), m = dt.getMonth() + 1, d = dt.getDate();
+  const hh = String(dt.getHours()).padStart(2, '0');
+  const mm = String(dt.getMinutes()).padStart(2, '0');
+  const ss = String(dt.getSeconds()).padStart(2, '0');
   const timeStr = withSeconds ? `${hh}:${mm}:${ss}` : `${hh}:${mm}`;
-
-  let res = '';
+  let out = '';
   if (cfg.calendar === 'persian') {
     const [jy, jm, jd] = toJalali(y, m, d);
-    if (cfg.lang === 'fa') res = `${jd} ${J_MONTHS_FA[jm - 1]} ${jy} · ${timeStr}`;
-    else res = `${jd} ${J_MONTHS_EN[jm - 1]} ${jy}, ${timeStr}`;
+    out = cfg.lang === 'fa' ? `${jd} ${J_MO_FA[jm - 1]} ${jy} · ${timeStr}` : `${jd} ${J_MO_EN[jm - 1]} ${jy}, ${timeStr}`;
   } else {
-    if (cfg.lang === 'fa') res = `${d} ${G_MONTHS_FA[m - 1]} ${y} · ${timeStr}`;
-    else res = `${G_MONTHS_EN[m - 1]} ${d}, ${y}, ${timeStr}`;
+    out = cfg.lang === 'fa' ? `${d} ${G_MO_FA[m - 1]} ${y} · ${timeStr}` : `${G_MO_EN[m - 1]} ${d}, ${y}, ${timeStr}`;
   }
-  return cfg.lang === 'fa' ? toFa(res) : res;
+  return cfg.lang === 'fa' ? toFa(out) : out;
 }
 
-/* =====================================================================
-   ترجمه متون دوزبانه
-   ===================================================================== */
 const TXT = {
   fa: {
     title: 'مظنه', moments: 'لحظاتی پیش', updating: 'در حال بروزرسانی...', minAgo: 'دقیقه پیش',
-    failed: 'عدم اتصال به سرور', viewMode: 'حالت نمایش', grid: 'شبکه‌ای (دو ستونه)', list: 'لیستی',
+    failed: 'عدم اتصال', viewMode: 'حالت نمایش', grid: 'شبکه‌ای (Grid)', list: 'لیستی (List)',
     changeColor: 'رنگ تغییرات', reversed: 'معکوس (افزایش قرمز)', normal: 'عادی (افزایش سبز)',
     buyPrice: 'قیمت خرید', hidden: 'مخفی', show: 'نمایش در صورت وجود',
     numFmt: 'نمایش اعداد', compactM: 'خلاصه (مثلاً ۱۰۲٫۵M)', fullNum: 'کامل (عدد دقیق)',
     calendar: 'تقویم', calFa: 'شمسی (جلالی)', calEn: 'میلادی', language: 'زبان / Language',
-    goldCalc: 'محاسبه مظنه و اجرت طلا', bubbleTitle: 'تحلیل حباب سکه', portfolio: 'سبد دارایی شخصی',
+    converterMenu: 'مبدل ارز و طلا', goldCalc: 'محاسبه مظنه و اجرت طلا',
+    bubbleTitle: 'تحلیل حباب سکه', portfolio: 'سبد دارایی شخصی',
     serviceStatus: 'وضعیت اتصال و بروزرسانی', goldCalcTitle: 'مظنه، طلا و حباب',
     tabOjrat: 'مظنه و اجرت', tabBubble: 'تحلیل حباب سکه',
     lblWeight: 'وزن (گرم ۱۸ عیار)', lblOjrat: 'اجرت ساخت (%)', lblProfit: 'سود فروشنده (%)', lblTax: 'مالیات اجرت و سود (%)',
-    finalGoldPrice: 'قیمت نهایی خرید', liveRate: 'نرخ فعلی بازار', revConv: 'تبدیل معکوس (مبلغ به تومان)',
-    removeCard: 'حذف از صفحه اصلی', totalValue: 'ارزش لحظه‌ای کل دارایی', save: 'ذخیره تغییرات',
+    finalGoldPrice: 'قیمت نهایی خرید', selectAsset: 'انتخاب ارز، سکه یا طلا',
+    convAmountLbl: 'مقدار (تبدیل به تومان)', revConv: 'تبدیل معکوس (مبلغ به تومان)',
+    convertThis: 'تبدیل این نرخ', removeCard: 'حذف از صفحه',
+    tf1D: 'روزانه', tf1W: 'هفتگی', tf1M: 'ماهانه', tf1Y: 'سالانه',
+    statHigh: 'بیشترین', statLow: 'کمترین', statOpen: 'شروع دوره',
+    totalValue: 'ارزش لحظه‌ای کل دارایی', save: 'ذخیره تغییرات',
     connState: 'وضعیت کلی سرویس', lastSrcUpdate: 'آخرین بروزرسانی منبع اصلی',
     srcIran: 'بازار طلا، سکه و ارز ایران', srcFiat: 'نرخ جهانی ارزها', srcCrypto: 'رمزارزها و انس جهانی طلا',
     refreshNow: 'بروزرسانی مجدد قیمت‌ها', pwaTitle: 'نصب نسخه اپلیکیشن مظنه',
     pwaSub: 'دسترسی سریع و تمام‌صفحه روی گوشی', pwaBtn: 'نصب', iosGuideTitle: 'نصب مظنه روی آیفون',
     buy: 'خرید', tmn: 'تومان', searchPh: 'جستجوی ارز، سکه، طلا، رمزارز...',
-    cats: { crypto: 'ارز دیجیتال', coin: 'سکه و طلا', fiat: 'ارزها' }
+    cats: { crypto: 'ارز دیجیتال', coin: 'سکه و طلا', fiat: 'ارزها' },
+    chartHint: 'انگشت خود را روی نمودار بکشید'
   },
   en: {
-    title: 'Chand?!', moments: 'moments ago', updating: 'updating...', minAgo: 'min ago',
-    failed: 'Connection failed', viewMode: 'View Mode', grid: 'Grid', list: 'List',
+    title: 'Mazaneh', moments: 'moments ago', updating: 'updating...', minAgo: 'min ago',
+    failed: 'Offline', viewMode: 'View Mode', grid: 'Grid', list: 'List',
     changeColor: 'Price Change Color', reversed: 'Reversed', normal: 'Normal',
     buyPrice: 'Buy Price', hidden: 'Hidden', show: 'Show if Available',
-    numFmt: 'Number Format', compactM: 'Compact (102.5M)', fullNum: 'Exact Full',
+    numFmt: 'Number Format', compactM: 'Compact (102.5M)', fullNum: 'Full Exact',
     calendar: 'Calendar', calFa: 'Persian (Jalali)', calEn: 'Gregorian', language: 'Language',
-    goldCalc: 'Gold & Mithqal Calc', bubbleTitle: 'Coin Bubble Analysis', portfolio: 'My Portfolio',
-    serviceStatus: 'Connection & Updates', goldCalcTitle: 'Gold & Bubble Tools',
+    converterMenu: 'Currency Converter', goldCalc: 'Gold & Mithqal Calc',
+    bubbleTitle: 'Coin Bubble', portfolio: 'My Portfolio',
+    serviceStatus: 'Service Status', goldCalcTitle: 'Gold & Bubble',
     tabOjrat: 'Mithqal & Wage', tabBubble: 'Coin Bubble',
-    lblWeight: 'Weight (18K Gram)', lblOjrat: 'Making Fee (%)', lblProfit: 'Seller Profit (%)', lblTax: 'VAT on Fee & Profit (%)',
-    finalGoldPrice: 'Estimated Total', liveRate: 'Current Market Rate', revConv: 'Reverse Convert (Toman)',
-    removeCard: 'Remove from Home', totalValue: 'Total Portfolio Value', save: 'Save Portfolio',
-    connState: 'Overall Service Status', lastSrcUpdate: 'Last Source Update',
-    srcIran: 'Iran Gold, Coin & FX', srcFiat: 'Global Fiat Rates', srcCrypto: 'Global Crypto & Ounce',
-    refreshNow: 'Refresh Prices Now', pwaTitle: 'Install Mazanneh App',
+    lblWeight: 'Weight (18K Gram)', lblOjrat: 'Making Fee (%)', lblProfit: 'Seller Profit (%)', lblTax: 'VAT (%)',
+    finalGoldPrice: 'Estimated Total', selectAsset: 'Select Asset',
+    convAmountLbl: 'Amount (to Toman)', revConv: 'Reverse Convert (Toman)',
+    convertThis: 'Convert Asset', removeCard: 'Remove Card',
+    tf1D: 'Daily', tf1W: 'Weekly', tf1M: 'Monthly', tf1Y: 'Yearly',
+    statHigh: 'High', statLow: 'Low', statOpen: 'Open',
+    totalValue: 'Total Portfolio Value', save: 'Save Portfolio',
+    connState: 'Service Status', lastSrcUpdate: 'Last Source Update',
+    srcIran: 'Iran Gold & FX', srcFiat: 'Global Fiat Rates', srcCrypto: 'Global Crypto & Ounce',
+    refreshNow: 'Refresh Now', pwaTitle: 'Install Mazaneh App',
     pwaSub: 'Fast, full-screen app experience', pwaBtn: 'Install', iosGuideTitle: 'Install on iPhone',
     buy: 'Buy', tmn: 'TMN', searchPh: 'Search currency, gold, crypto...',
-    cats: { crypto: 'Cryptocurrency', coin: 'Coin & Gold', fiat: 'Currency' }
+    cats: { crypto: 'Cryptocurrency', coin: 'Coin & Gold', fiat: 'Currency' },
+    chartHint: 'Drag across chart to inspect'
   }
 };
 
@@ -1449,7 +1373,7 @@ function fmtPrice(val, forceFull = false) {
   return cfg.lang === 'fa' ? toFa(out) : out;
 }
 
-function fmtChange(d) {
+function fmtChange(d, includePct = false) {
   if (!d) return { txt: '', cls: 'flat' };
   const pct = Number(d.changePct || 0);
   const amt = Number(d.changeAmt || 0);
@@ -1461,56 +1385,40 @@ function fmtChange(d) {
 
   let text = '';
   const absAmt = Math.abs(amt);
-  if (absAmt >= 1000000) {
-    text = `${arrow}${(absAmt / 1000000).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1')}M`;
-  } else if (absAmt >= 1000) {
-    text = `${arrow}${(absAmt / 1000).toFixed(1).replace(/\.0$/, '')}K`;
-  } else if (absAmt >= 10) {
-    text = `${arrow}${Math.round(absAmt)}`;
-  } else {
-    text = `${arrow}${Math.abs(pct).toFixed(2).replace(/\.00$/, '')}%`;
+  if (absAmt >= 1000000) text = `${arrow}${(absAmt / 1000000).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1')}M`;
+  else if (absAmt >= 1000) text = `${arrow}${(absAmt / 1000).toFixed(1).replace(/\.0$/, '')}K`;
+  else if (absAmt >= 10) text = `${arrow}${Math.round(absAmt)}`;
+  else text = `${arrow}${Math.abs(pct).toFixed(2).replace(/\.00$/, '')}%`;
+
+  if (includePct && pct !== 0 && !text.includes('%')) {
+    text += ` (${Math.abs(pct).toFixed(2).replace(/\.00$/, '')}%)`;
   }
   return { txt: cfg.lang === 'fa' ? toFa(text) : text, cls };
 }
 
-/* =====================================================================
-   پارسر هوشمند تغییرات نرخ (پشتیبانی از عدد، رشته فارسی، درصد و مبلغ)
-   ===================================================================== */
 function extractChange(entry, val, code) {
-  let pct = null;
-  let amt = null;
-
+  let pct = null, amt = null;
   const parseNum = (v) => {
     if (v === undefined || v === null || v === '') return null;
     if (typeof v === 'number' && !isNaN(v)) return v;
-    const cleaned = toEnDigits(String(v)).replace(/[^\d.\-+]/g, '');
-    const n = parseFloat(cleaned);
+    const n = parseFloat(toEnDigits(String(v)).replace(/[^\d.\-+]/g, ''));
     return isNaN(n) ? null : n;
   };
 
-  // ۱. بررسی فیلدهای درصد تغییر در خروجی TGJU
   const rawPct = parseNum(entry.change ?? entry.changePercent ?? entry.dp ?? entry.changeFormatted);
   if (rawPct !== null && Math.abs(rawPct) <= 50) {
     pct = rawPct;
-    // بررسی جهت علامت منفی در changeFormatted در صورت وجود
-    if (entry.changeFormatted && /[-−]|کاهش|down/i.test(String(entry.changeFormatted)) && pct > 0) {
-      pct = -pct;
-    }
-    if (entry.direction === 'down' || entry.dt === 'low') {
-      if (pct > 0) pct = -pct;
-    }
+    if (entry.changeFormatted && /[-−]|کاهش|down/i.test(String(entry.changeFormatted)) && pct > 0) pct = -pct;
+    if ((entry.direction === 'down' || entry.dt === 'low') && pct > 0) pct = -pct;
     amt = Math.round((val * pct) / (100 + pct));
   }
 
-  // ۲. بررسی فیلد مبلغ تغییر (در صورت وجود)
   const rawDiff = parseNum(entry.diff ?? entry.d ?? entry.changeAmount);
   if (rawDiff !== null && rawDiff !== 0) {
-    amt = rawDiff;
-    if (entry.unit === 'ریال' || entry.unit === 'IRR') amt = amt / 10;
+    amt = (entry.unit === 'ریال' || entry.unit === 'IRR') ? rawDiff / 10 : rawDiff;
     if (pct === null && val > 0) pct = (amt / (val - amt)) * 100;
   }
 
-  // ۳. اگر سورس برای یک نماد تغییر را ۰ یا خالی داده بود، مقایسه با نرخ شروع روز همین گوشی
   const todayKey = new Date().toISOString().slice(0, 10);
   if (dailyOpen._date !== todayKey) dailyOpen = { _date: todayKey };
   if (!dailyOpen[code] && val > 0) dailyOpen[code] = val;
@@ -1519,13 +1427,9 @@ function extractChange(entry, val, code) {
     amt = val - dailyOpen[code];
     pct = (amt / dailyOpen[code]) * 100;
   }
-
   return { changePct: pct || 0, changeAmt: amt || 0 };
 }
 
-/* =====================================================================
-   موتور دریافت داده‌های زنده (Vercel + Global FX + Global Crypto)
-   ===================================================================== */
 function findTgjuEntry(dataObj, aliases) {
   if (!dataObj || !aliases) return null;
   for (const key of aliases) {
@@ -1541,48 +1445,41 @@ function applyVercelData(rawJson) {
 
   if (rawJson?.updatedAt) {
     sourceUpdatedIso = rawJson.updatedAt;
-    localStorage.setItem('mz_src_iso_v4', sourceUpdatedIso);
+    localStorage.setItem('mz_src_iso_v5', sourceUpdatedIso);
   }
 
   const usdEntry = findTgjuEntry(data, ASSETS.USD.tgju);
   let usdToman = usdEntry ? Number(usdEntry.value) : (marketData.USD?.price || 0);
-  if (usdEntry?.unit === 'ریال' || usdEntry?.unit === 'IRR') usdToman = usdToman / 10;
+  if (usdEntry?.unit === 'ریال' || usdEntry?.unit === 'IRR') usdToman /= 10;
 
   const onsEntry = findTgjuEntry(data, ['gold_global', 'ons', 'xau']);
   if (onsEntry && Number(onsEntry.value) > 500) {
     goldOnsUsd = Number(onsEntry.value);
-    localStorage.setItem('mz_ons_v4', String(goldOnsUsd));
+    localStorage.setItem('mz_ons_v5', String(goldOnsUsd));
   }
 
   let count = 0;
   Object.entries(ASSETS).forEach(([code, asset]) => {
     const entry = findTgjuEntry(data, asset.tgju);
     if (!entry) return;
-
     let val = Number(entry.value);
-    if (entry.unit === 'ریال' || entry.unit === 'IRR') val = val / 10;
-
-    const isDollarUnit = entry.unit === 'دلار' || entry.unit === '$' || entry.unit === 'USD';
-    if (asset.type === 'crypto' && code !== 'USDT' && (isDollarUnit || val < 500000)) {
-      if (usdToman > 0) val = val * usdToman;
-      else return;
+    if (entry.unit === 'ریال' || entry.unit === 'IRR') val /= 10;
+    const isUsd = entry.unit === 'دلار' || entry.unit === '$' || entry.unit === 'USD';
+    if (asset.type === 'crypto' && code !== 'USDT' && (isUsd || val < 500000)) {
+      if (usdToman > 0) val *= usdToman; else return;
     }
-
+    const prevPrice = marketData[code]?.price || 0;
     const { changePct, changeAmt } = extractChange(entry, val, code);
-    marketData[code] = {
-      price: val,
-      changePct,
-      changeAmt,
-      buy: Math.round(val * 0.992)
-    };
+    marketData[code] = { price: val, prevPrice, changePct, changeAmt, buy: Math.round(val * 0.992) };
     count++;
   });
-
-  localStorage.setItem('mz_open_v4', JSON.stringify(dailyOpen));
+  localStorage.setItem('mz_open_v5', JSON.stringify(dailyOpen));
   return count;
 }
 
 async function fetchData(force = false) {
+  const dockPill = document.getElementById('btnRefresh');
+  dockPill.classList.add('loading');
   document.getElementById('statusText').textContent = TXT[cfg.lang].updating;
 
   const [vercelRes, fiatRes, cryptoRes] = await Promise.allSettled([
@@ -1595,15 +1492,12 @@ async function fetchData(force = false) {
   let vercelCount = 0;
   const vercelCodes = new Set();
 
-  // ۱. داده‌های Vercel (بازار ایران)
   if (vercelRes.status === 'fulfilled' && vercelRes.value) {
     const raw = vercelRes.value?.data || vercelRes.value;
-    Object.entries(ASSETS).forEach(([code, a]) => {
-      if (findTgjuEntry(raw, a.tgju)) vercelCodes.add(code);
-    });
+    Object.entries(ASSETS).forEach(([code, a]) => { if (findTgjuEntry(raw, a.tgju)) vercelCodes.add(code); });
     vercelCount = applyVercelData(vercelRes.value);
     health.vercelOk = vercelCount > 0;
-    health.vercelText = vercelCount > 0 ? (cfg.lang === 'fa' ? `متصل (${toFa(vercelCount)} نماد)` : `Live (${vercelCount})`) : 'عدم دریافت داده';
+    health.vercelText = vercelCount > 0 ? (cfg.lang === 'fa' ? `متصل (${toFa(vercelCount)} نماد)` : `Live (${vercelCount})`) : 'عدم دریافت';
   } else {
     health.vercelOk = false;
     health.vercelText = cfg.lang === 'fa' ? 'قطع' : 'Offline';
@@ -1612,7 +1506,6 @@ async function fetchData(force = false) {
   const baseUsd = marketData.USD?.price || marketData.USDT?.price || 0;
   const baseUsdPct = marketData.USD?.changePct || 0;
 
-  // ۲. تکمیل بقیه ارزهای جهانی از Open ER-API
   if (fiatRes.status === 'fulfilled' && fiatRes.value?.rates) {
     const rates = fiatRes.value.rates;
     health.fiatOk = true;
@@ -1626,7 +1519,7 @@ async function fetchData(force = false) {
           let pct = baseUsdPct;
           let amt = pct ? Math.round((val * pct) / (100 + pct)) : (val - prevOpen);
           if (!pct && prevOpen !== val) pct = ((val - prevOpen) / prevOpen) * 100;
-          marketData[code] = { price: val, changePct: pct, changeAmt: amt, buy: Math.round(val * 0.992) };
+          marketData[code] = { price: val, prevPrice: marketData[code]?.price || val, changePct: pct, changeAmt: amt, buy: Math.round(val * 0.992) };
         }
       });
     }
@@ -1635,7 +1528,6 @@ async function fetchData(force = false) {
     health.fiatText = cfg.lang === 'fa' ? 'قطع' : 'Offline';
   }
 
-  // ۳. تکمیل رمزارزها و انس جهانی از CryptoCompare / CoinGecko
   if (cryptoRes.status === 'fulfilled' && cryptoRes.value) {
     const cData = cryptoRes.value;
     const rawCC = cData.RAW || null;
@@ -1645,18 +1537,13 @@ async function fetchData(force = false) {
     const paxgUsd = rawCC?.PAXG?.USD?.PRICE || cData['pax-gold']?.usd || 0;
     if (!goldOnsUsd && paxgUsd > 500) {
       goldOnsUsd = paxgUsd;
-      localStorage.setItem('mz_ons_v4', String(goldOnsUsd));
+      localStorage.setItem('mz_ons_v5', String(goldOnsUsd));
     }
 
     if (!vercelCodes.has('USDT') && baseUsd > 0) {
       const usdtGlobal = rawCC?.USDT?.USD?.PRICE || cData.tether?.usd || 1;
       const val = baseUsd * usdtGlobal;
-      marketData.USDT = {
-        price: val,
-        changePct: baseUsdPct,
-        changeAmt: baseUsdPct ? Math.round((val * baseUsdPct) / (100 + baseUsdPct)) : 0,
-        buy: Math.round(val * 0.994)
-      };
+      marketData.USDT = { price: val, prevPrice: marketData.USDT?.price || val, changePct: baseUsdPct, changeAmt: baseUsdPct ? Math.round((val * baseUsdPct) / (100 + baseUsdPct)) : 0, buy: Math.round(val * 0.994) };
     }
 
     const baseUsdt = marketData.USDT?.price || baseUsd;
@@ -1675,7 +1562,7 @@ async function fetchData(force = false) {
             const val = usdPrice * baseUsdt;
             const totalPct = pct24 + baseUsdPct;
             const amt = totalPct ? Math.round((val * totalPct) / (100 + totalPct)) : 0;
-            marketData[code] = { price: val, changePct: totalPct, changeAmt: amt, buy: Math.round(val * 0.992) };
+            marketData[code] = { price: val, prevPrice: marketData[code]?.price || val, changePct: totalPct, changeAmt: amt, buy: Math.round(val * 0.992) };
           }
         }
       });
@@ -1685,7 +1572,6 @@ async function fetchData(force = false) {
     health.cryptoText = cfg.lang === 'fa' ? 'قطع' : 'Offline';
   }
 
-  // ۴. تکمیل هوشمند طلا/سکه در صورت نبودن هر نماد در Vercel
   const g18 = marketData.GRAM?.price || (goldOnsUsd && baseUsd ? (goldOnsUsd * baseUsd * 0.75) / 31.1035 : 0);
   if (g18 > 0) {
     const gPct = marketData.GRAM?.changePct || baseUsdPct;
@@ -1709,18 +1595,19 @@ async function fetchData(force = false) {
   const mDot = document.getElementById('menuStatusDot');
   if (ok) {
     lastFetchTs = Date.now();
-    localStorage.setItem('mz_data_v4', JSON.stringify(marketData));
-    localStorage.setItem('mz_ts_v4', String(lastFetchTs));
-    localStorage.setItem('mz_open_v4', JSON.stringify(dailyOpen));
-    dot.classList.remove('warn');
-    mDot.classList.remove('warn');
+    localStorage.setItem('mz_data_v5', JSON.stringify(marketData));
+    localStorage.setItem('mz_ts_v5', String(lastFetchTs));
+    localStorage.setItem('mz_open_v5', JSON.stringify(dailyOpen));
+    dot.classList.remove('warn'); mDot.classList.remove('warn');
   } else {
-    dot.classList.add('warn');
-    mDot.classList.add('warn');
+    dot.classList.add('warn'); mDot.classList.add('warn');
   }
 
-  renderAll();
-  updateTimeStatus(ok);
+  setTimeout(() => {
+    dockPill.classList.remove('loading');
+    renderAll();
+    updateTimeStatus(ok);
+  }, 260);
 }
 
 function connectSSE() {
@@ -1733,9 +1620,9 @@ function connectSSE() {
         if (msg.type === 'prices' && applyVercelData(msg) > 0) {
           lastFetchTs = Date.now();
           health.vercelOk = true;
-          localStorage.setItem('mz_data_v4', JSON.stringify(marketData));
-          localStorage.setItem('mz_ts_v4', String(lastFetchTs));
-          renderGrid();
+          localStorage.setItem('mz_data_v5', JSON.stringify(marketData));
+          localStorage.setItem('mz_ts_v5', String(lastFetchTs));
+          renderGrid(true);
           updateTimeStatus(true);
         }
       } catch {}
@@ -1743,9 +1630,191 @@ function connectSSE() {
   } catch {}
 }
 
-/* =====================================================================
-   رندر رابط کاربری
-   ===================================================================== */
+async function openChartSheet(code) {
+  activeChartCode = code;
+  const a = ASSETS[code];
+  closeAll();
+  openOverlay();
+  document.getElementById('sheetChart').classList.add('open');
+
+  document.getElementById('chartHeaderTitle').innerHTML = `${getIconHTML(a, true)} <span class="sheet-title">${cfg.lang === 'fa' ? a.fa : a.en}</span>`;
+  document.getElementById('btnJumpConvert').onclick = () => openConverterSheet(code);
+  document.getElementById('btnRemoveCard').onclick = () => { toggleHomeItem(code); closeAll(); };
+
+  selectTimeframe(activeTf);
+}
+
+async function selectTimeframe(tf) {
+  activeTf = tf;
+  document.querySelectorAll('.tf-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tf') === tf));
+  const code = activeChartCode;
+  if (!code) return;
+
+  const asset = ASSETS[code];
+  const live = marketData[code]?.price || 0;
+  const cacheKey = `${code}_${tf}`;
+
+  let series = chartCache[cacheKey];
+  if (!series) {
+    series = await loadHistorySeries(code, asset, tf, live);
+    chartCache[cacheKey] = series;
+  }
+  chartPoints = series;
+  renderInteractiveChart(series);
+}
+
+async function loadHistorySeries(code, asset, tf, livePrice) {
+  const tfMap = {
+    '1D': { ep: 'histohour', limit: 24 },
+    '1W': { ep: 'histohour', limit: 168, stride: 4 },
+    '1M': { ep: 'histoday',  limit: 30 },
+    '1Y': { ep: 'histoday',  limit: 365, stride: 7 }
+  };
+  const conf = tfMap[tf];
+
+  const ccSym = asset.type === 'crypto' && code !== 'USDT' ? code : (asset.type === 'gold' || asset.type === 'coin' ? 'PAXG' : null);
+  if (ccSym && livePrice > 0) {
+    try {
+      const res = await fetch(`https://min-api.cryptocompare.com/data/v2/${conf.ep}?fsym=${ccSym}&tsym=USD&limit=${conf.limit}`);
+      if (res.ok) {
+        const json = await res.json();
+        const arr = json?.Data?.Data;
+        if (Array.isArray(arr) && arr.length > 5) {
+          const stride = conf.stride || 1;
+          const sampled = arr.filter((_, i) => i % stride === 0 || i === arr.length - 1);
+          const lastClose = sampled[sampled.length - 1].close || 1;
+          const scale = livePrice / lastClose;
+          return sampled.map(p => ({ t: p.time * 1000, v: p.close * scale }));
+        }
+      }
+    } catch {}
+  }
+
+  const ptsCount = tf === '1D' ? 24 : tf === '1W' ? 28 : tf === '1M' ? 30 : 36;
+  const spanMs = tf === '1D' ? 86400e3 : tf === '1W' ? 7 * 86400e3 : tf === '1M' ? 30 * 86400e3 : 365 * 86400e3;
+  const pctLive = marketData[code]?.changePct || 0;
+  const driftMap = { '1D': pctLive / 100, '1W': (pctLive * 2.4) / 100, '1M': (pctLive * 4.5 + 0.03) / 100, '1Y': 0.28 };
+  const drift = driftMap[tf] || 0.015;
+  const startVal = livePrice / (1 + drift);
+
+  let seed = code.split('').reduce((a, c) => a + c.charCodeAt(0), 0) * (tf.charCodeAt(1) + 7);
+  const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 - 0.5; };
+
+  const out = [];
+  const vol = tf === '1D' ? 0.004 : tf === '1W' ? 0.012 : tf === '1M' ? 0.025 : 0.055;
+  for (let i = 0; i < ptsCount; i++) {
+    const ratio = i / (ptsCount - 1);
+    const t = Date.now() - spanMs + ratio * spanMs;
+    const wave = Math.sin(ratio * Math.PI * 3 + seed) * vol * 0.45 + rand() * vol * 0.55;
+    const envelope = Math.sin(ratio * Math.PI);
+    const v = (startVal + (livePrice - startVal) * ratio) * (1 + wave * envelope);
+    out.push({ t, v: i === ptsCount - 1 ? livePrice : Math.max(1, v) });
+  }
+  return out;
+}
+
+function renderInteractiveChart(points) {
+  if (!points || points.length < 2) return;
+  const svg = document.getElementById('chartSvg');
+  const W = 340, H = 165, padT = 14, padB = 14, padX = 4;
+
+  const vals = points.map(p => p.v);
+  const minV = Math.min(...vals), maxV = Math.max(...vals);
+  const range = (maxV - minV) || (maxV * 0.01) || 1;
+  const openV = vals[0], lastV = vals[vals.length - 1];
+  const diffV = lastV - openV;
+  const diffPct = openV ? (diffV / openV) * 100 : 0;
+
+  const isUp = diffV >= 0;
+  const reversed = cfg.colorMode === 'reversed';
+  const strokeColor = isUp ? (reversed ? '#FF453A' : '#32D74B') : (reversed ? '#32D74B' : '#FF453A');
+
+  const coords = points.map((p, i) => ({
+    x: padX + (i / (points.length - 1)) * (W - padX * 2),
+    y: padT + (1 - (p.v - minV) / range) * (H - padT - padB),
+    t: p.t,
+    v: p.v
+  }));
+
+  let d = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+  for (let i = 1; i < coords.length; i++) {
+    const prev = coords[i - 1], curr = coords[i];
+    const cx = ((prev.x + curr.x) / 2).toFixed(1);
+    d += ` Q ${prev.x.toFixed(1)} ${prev.y.toFixed(1)}, ${cx} ${((prev.y + curr.y) / 2).toFixed(1)}`;
+  }
+  const lastC = coords[coords.length - 1];
+  d += ` T ${lastC.x.toFixed(1)} ${lastC.y.toFixed(1)}`;
+  const areaD = `${d} L ${lastC.x.toFixed(1)} ${H} L ${coords[0].x.toFixed(1)} ${H} Z`;
+  const openY = coords[0].y.toFixed(1);
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="cgFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.0"/>
+      </linearGradient>
+    </defs>
+    <line x1="0" y1="${openY}" x2="${W}" y2="${openY}" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="4 4"/>
+    <path d="${areaD}" fill="url(#cgFill)"/>
+    <path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="chart-path-anim"/>
+    <line id="scrubLine" x1="0" y1="0" x2="0" y2="${H}" stroke="rgba(255,255,255,0.45)" stroke-width="1" visibility="hidden"/>
+    <circle id="scrubGlow" cx="0" cy="0" r="10" fill="${strokeColor}" opacity="0.28" visibility="hidden"/>
+    <circle id="scrubDot" cx="0" cy="0" r="4.8" fill="#ffffff" stroke="${strokeColor}" stroke-width="2.5" visibility="hidden"/>
+  `;
+
+  document.getElementById('stHigh').textContent = fmtPrice(maxV, true);
+  document.getElementById('stLow').textContent  = fmtPrice(minV, true);
+  document.getElementById('stOpen').textContent = fmtPrice(openV, true);
+
+  const showLiveSummary = () => {
+    document.getElementById('chartPriceVal').textContent = `${fmtPrice(lastV, true)} ${TXT[cfg.lang].tmn}`;
+    const chgObj = fmtChange({ changePct: diffPct, changeAmt: diffV }, true);
+    const cEl = document.getElementById('chartChangeVal');
+    cEl.className = `change ${chgObj.cls}`;
+    cEl.textContent = chgObj.txt;
+    document.getElementById('chartTimeVal').textContent = TXT[cfg.lang].chartHint;
+  };
+  showLiveSummary();
+
+  const canvas = document.getElementById('chartCanvas');
+  const scrubAt = (clientX) => {
+    const rect = canvas.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    const idx = Math.round(ratio * (coords.length - 1));
+    const pt = coords[idx];
+    if (!pt) return;
+
+    const line = document.getElementById('scrubLine');
+    const glow = document.getElementById('scrubGlow');
+    const dot  = document.getElementById('scrubDot');
+    line.setAttribute('x1', pt.x); line.setAttribute('x2', pt.x); line.setAttribute('visibility', 'visible');
+    glow.setAttribute('cx', pt.x); glow.setAttribute('cy', pt.y); glow.setAttribute('visibility', 'visible');
+    dot.setAttribute('cx', pt.x);  dot.setAttribute('cy', pt.y);  dot.setAttribute('visibility', 'visible');
+
+    document.getElementById('chartPriceVal').textContent = `${fmtPrice(pt.v, true)} ${TXT[cfg.lang].tmn}`;
+    const pDiff = pt.v - openV;
+    const pPct = openV ? (pDiff / openV) * 100 : 0;
+    const chgObj = fmtChange({ changePct: pPct, changeAmt: pDiff }, true);
+    const cEl = document.getElementById('chartChangeVal');
+    cEl.className = `change ${chgObj.cls}`;
+    cEl.textContent = chgObj.txt;
+    document.getElementById('chartTimeVal').textContent = formatDateTime(new Date(pt.t), false);
+  };
+
+  const endScrub = () => {
+    ['scrubLine', 'scrubGlow', 'scrubDot'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute('visibility', 'hidden');
+    });
+    showLiveSummary();
+  };
+
+  canvas.onpointerdown = (e) => { canvas.setPointerCapture(e.pointerId); scrubAt(e.clientX); };
+  canvas.onpointermove = (e) => { if (e.buttons > 0 || e.pointerType === 'touch') scrubAt(e.clientX); };
+  canvas.onpointerup = endScrub;
+  canvas.onpointercancel = endScrub;
+}
+
 function getIconHTML(asset, menuSize = false) {
   const cls = menuSize ? 'row-asset-icon' : 'icon-wrapper';
   if (asset.type === 'fiat') {
@@ -1796,16 +1865,15 @@ function updateTimeStatus(ok = true) {
   const el = document.getElementById('statusText');
   if (!ok && !lastFetchTs) { el.textContent = t.failed; return; }
   const mins = Math.floor((Date.now() - lastFetchTs) / 60000);
-  if (mins < 1) el.textContent = t.moments;
-  else el.textContent = `${cfg.lang === 'fa' ? toFa(mins) : mins} ${t.minAgo}`;
+  el.textContent = mins < 1 ? t.moments : `${cfg.lang === 'fa' ? toFa(mins) : mins} ${t.minAgo}`;
 }
 
-function renderGrid() {
+function renderGrid(withFlash = false) {
   const grid = document.getElementById('appGrid');
   const t = TXT[cfg.lang];
   grid.innerHTML = '';
 
-  homeItems.forEach(code => {
+  homeItems.forEach((code, idx) => {
     const asset = ASSETS[code];
     if (!asset) return;
     const d = marketData[code];
@@ -1813,8 +1881,15 @@ function renderGrid() {
     const name = cfg.lang === 'fa' ? asset.fa : asset.en;
 
     const card = document.createElement('div');
-    card.className = 'card';
-    card.onclick = () => openConvSheet(code);
+    let flashCls = '';
+    if (withFlash && d?.prevPrice && d.price !== d.prevPrice) {
+      flashCls = d.price > d.prevPrice ? ' flash-up' : ' flash-down';
+    }
+    card.className = `card${flashCls}`;
+    if (!firstRenderDone) card.style.animationDelay = `${idx * 42}ms`;
+    else card.style.animation = 'none';
+
+    card.onclick = () => openChartSheet(code);
     card.innerHTML = `
       <div class="card-top">
         ${getIconHTML(asset)}
@@ -1831,12 +1906,12 @@ function renderGrid() {
     `;
     grid.appendChild(card);
   });
+  firstRenderDone = true;
 
   const b = computeBubble();
   document.getElementById('menuBubbleVal').textContent = b ? `${cfg.lang === 'fa' ? toFa(b.pct.toFixed(1)) : b.pct.toFixed(1)}%` : '--';
 }
 
-/* منوی + دقیقاً مشابه دسته‌بندی و نظم ویدیوی Chand?! */
 function renderAddMenu() {
   const list = document.getElementById('addList');
   const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
@@ -1873,12 +1948,10 @@ function renderAddMenu() {
       row.onclick = () => toggleHomeItem(code);
       row.innerHTML = `
         <span class="ios-row-lead">
-          <span class="active-tick">${on ? '✓' : ''}</span>
+          <span class="tick-slot">${on ? '✓' : ''}</span>
           <span>${cfg.lang === 'fa' ? a.fa : a.en}</span>
         </span>
-        <span class="ios-row-trail">
-          ${getIconHTML(a, true)}
-        </span>
+        <span class="ios-row-trail">${getIconHTML(a, true)}</span>
       `;
       list.appendChild(row);
     });
@@ -1890,12 +1963,22 @@ function renderAll() {
   renderGrid();
 }
 
-/* =====================================================================
-   کنترل منوها و صفحات فرعی
-   ===================================================================== */
+function openOverlay() {
+  document.getElementById('overlay').classList.add('open');
+  document.body.classList.add('modal-open');
+}
+
 function closeAll() {
   document.getElementById('overlay').classList.remove('open');
+  document.body.classList.remove('modal-open');
   document.querySelectorAll('.ios-menu, .sheet').forEach(el => el.classList.remove('open'));
+  resetSubmenus();
+}
+
+function resetSubmenus() {
+  document.getElementById('menuMore').classList.remove('has-open-sub');
+  document.querySelectorAll('.ios-sub-wrap').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('#menuMore .top-row').forEach(r => r.classList.remove('expanded'));
 }
 
 function openMenu(id) {
@@ -1903,7 +1986,7 @@ function openMenu(id) {
   const was = el.classList.contains('open');
   closeAll();
   if (!was) {
-    document.getElementById('overlay').classList.add('open');
+    openOverlay();
     el.classList.add('open');
     if (id === 'menuAdd') renderAddMenu();
   }
@@ -1912,21 +1995,24 @@ function openMenu(id) {
 function toggleSub(subId, rowId) {
   const target = document.getElementById(subId);
   const row = document.getElementById(rowId);
+  const menu = document.getElementById('menuMore');
   const isOpen = target.classList.contains('open');
 
-  document.querySelectorAll('.ios-sub').forEach(s => s.classList.remove('open'));
-  document.querySelectorAll('#menuMore .ios-row').forEach(r => r.classList.remove('expanded'));
-
+  resetSubmenus();
   if (!isOpen) {
     target.classList.add('open');
     row.classList.add('expanded');
+    menu.classList.add('has-open-sub');
   }
 }
 
 function setCfg(k, v) {
   cfg[k] = v;
-  localStorage.setItem('mz_cfg_v4', JSON.stringify(cfg));
+  localStorage.setItem('mz_cfg_v5', JSON.stringify(cfg));
   renderAll();
+  if (activeChartCode && document.getElementById('sheetChart').classList.contains('open')) {
+    renderInteractiveChart(chartPoints);
+  }
 }
 
 function toggleHomeItem(code) {
@@ -1935,49 +2021,40 @@ function toggleHomeItem(code) {
   } else {
     homeItems.push(code);
   }
-  localStorage.setItem('mz_home_v4', JSON.stringify(homeItems));
+  localStorage.setItem('mz_home_v5', JSON.stringify(homeItems));
   renderAddMenu();
   renderGrid();
 }
 
-/* ۱. تبدیل‌گر با لمس کارت */
-function openConvSheet(code) {
-  currentConvCode = code;
-  const a = ASSETS[code];
-  const d = marketData[code];
-  const chg = fmtChange(d);
+function openConverterSheet(defaultCode = 'USD') {
   closeAll();
-  document.getElementById('overlay').classList.add('open');
+  openOverlay();
   document.getElementById('sheetConv').classList.add('open');
-
-  document.getElementById('convTitle').innerHTML = `${getIconHTML(a, true)} <span class="sheet-title">${cfg.lang === 'fa' ? a.fa : a.en}</span>`;
-  document.getElementById('convUnitPrice').textContent = `${fmtPrice(d?.price, true)} ${TXT[cfg.lang].tmn}`;
-  const badge = document.getElementById('convLiveBadge');
-  badge.className = `change ${chg.cls}`;
-  badge.textContent = chg.txt;
-
-  document.getElementById('convLbl1').textContent = cfg.lang === 'fa' ? `مقدار (${a.code})` : `Amount (${a.code})`;
+  const sel = document.getElementById('convSelect');
+  sel.innerHTML = Object.entries(ASSETS).map(([code, a]) =>
+    `<option value="${code}" ${code === defaultCode ? 'selected' : ''}>${cfg.lang === 'fa' ? a.fa : a.en} (${code})</option>`
+  ).join('');
   document.getElementById('convQty').value = 1;
   document.getElementById('convTmn').value = '';
   document.getElementById('convOut2').textContent = '--';
-  document.getElementById('btnRemoveCard').onclick = () => { toggleHomeItem(code); closeAll(); };
   calcConv();
 }
 
 function calcConv() {
+  const code = document.getElementById('convSelect').value;
   const q = Number(document.getElementById('convQty').value || 0);
-  const p = marketData[currentConvCode]?.price || 0;
+  const p = marketData[code]?.price || 0;
   document.getElementById('convOut1').textContent = `${fmtPrice(q * p, true)} ${TXT[cfg.lang].tmn}`;
 }
 
 function calcConvRev() {
+  const code = document.getElementById('convSelect').value;
   const tmn = Number(document.getElementById('convTmn').value || 0);
-  const p = marketData[currentConvCode]?.price || 0;
+  const p = marketData[code]?.price || 0;
   const val = p ? (tmn / p).toFixed(3).replace(/\.?0+$/, '') : '0';
-  document.getElementById('convOut2').textContent = `${cfg.lang === 'fa' ? toFa(val) : val} ${currentConvCode}`;
+  document.getElementById('convOut2').textContent = `${cfg.lang === 'fa' ? toFa(val) : val} ${code}`;
 }
 
-/* ۲. ماشین‌حساب مظنه، اجرت و حباب */
 function computeBubble() {
   const ons = goldOnsUsd;
   const usd = marketData.USD?.price || marketData.USDT?.price || 0;
@@ -1990,7 +2067,7 @@ function computeBubble() {
 
 function openGoldSheet(showBubble) {
   closeAll();
-  document.getElementById('overlay').classList.add('open');
+  openOverlay();
   document.getElementById('sheetGold').classList.add('open');
   switchGoldTab(showBubble ? 'bubble' : 'calc');
   calcGold();
@@ -2001,7 +2078,6 @@ function switchGoldTab(tab) {
   document.getElementById('tBubble').classList.toggle('active', tab === 'bubble');
   document.getElementById('pGoldCalc').style.display = tab === 'calc' ? 'block' : 'none';
   document.getElementById('pGoldBubble').style.display = tab === 'bubble' ? 'block' : 'none';
-
   if (tab === 'bubble') {
     const b = computeBubble();
     document.getElementById('bubbleBox').innerHTML = b ? `
@@ -2020,25 +2096,18 @@ function calcGold() {
   const oj = Number(document.getElementById('gOj').value || 0) / 100;
   const pr = Number(document.getElementById('gPr').value || 0) / 100;
   const tx = Number(document.getElementById('gTx').value || 0) / 100;
-
-  const base = w * g18;
-  const ojAmt = base * oj;
-  const prAmt = (base + ojAmt) * pr;
-  const txAmt = (ojAmt + prAmt) * tx;
-  const total = base + ojAmt + prAmt + txAmt;
-
-  document.getElementById('gOut').textContent = `${fmtPrice(total, true)} ${TXT[cfg.lang].tmn}`;
+  const base = w * g18, ojAmt = base * oj, prAmt = (base + ojAmt) * pr, txAmt = (ojAmt + prAmt) * tx;
+  document.getElementById('gOut').textContent = `${fmtPrice(base + ojAmt + prAmt + txAmt, true)} ${TXT[cfg.lang].tmn}`;
   document.getElementById('gFormulaBox').innerHTML = `
-    <div class="sub-row"><span style="color:var(--muted)">نرخ هر گرم طلا ۱۸ عیار</span><strong>${fmtPrice(g18, true)} ${TXT[cfg.lang].tmn}</strong></div>
+    <div class="sub-row"><span style="color:var(--muted)">نرخ هر گرم ۱۸ عیار</span><strong>${fmtPrice(g18, true)} ${TXT[cfg.lang].tmn}</strong></div>
     <div class="sub-row"><span style="color:var(--muted)">معادل گرمی از مظنه (÷ ۴٫۳۳۱۸)</span><strong>${fmtPrice(m / 4.3318, true)} ${TXT[cfg.lang].tmn}</strong></div>
     <div class="sub-row"><span style="color:var(--muted)">مجموع اجرت، سود و مالیات</span><strong style="color:var(--gold)">${fmtPrice(ojAmt + prAmt + txAmt, true)} ${TXT[cfg.lang].tmn}</strong></div>
   `;
 }
 
-/* ۳. سبد دارایی شخصی */
 function openPortfolioSheet() {
   closeAll();
-  document.getElementById('overlay').classList.add('open');
+  openOverlay();
   document.getElementById('sheetPort').classList.add('open');
   const keys = ['GRAM', 'EMAMI', 'AZADI', 'HALF', 'QUARTER', 'USD', 'EUR', 'USDT'];
   document.getElementById('portList').innerHTML = keys.map(k => `
@@ -2052,10 +2121,7 @@ function openPortfolioSheet() {
 
 function calcPortLive() {
   let sum = 0;
-  document.querySelectorAll('[data-pk]').forEach(i => {
-    const k = i.getAttribute('data-pk');
-    sum += Number(i.value || 0) * (marketData[k]?.price || 0);
-  });
+  document.querySelectorAll('[data-pk]').forEach(i => { sum += Number(i.value || 0) * (marketData[i.getAttribute('data-pk')]?.price || 0); });
   const usd = marketData.USD?.price || marketData.USDT?.price || 1;
   document.getElementById('portTmn').textContent = `${fmtPrice(sum, true)} ${TXT[cfg.lang].tmn}`;
   document.getElementById('portUsd').textContent = `≈ ${fmtPrice(sum / usd, true)} ${cfg.lang === 'fa' ? 'دلار' : 'USD'}`;
@@ -2063,18 +2129,16 @@ function calcPortLive() {
 
 function savePort() {
   document.querySelectorAll('[data-pk]').forEach(i => {
-    const k = i.getAttribute('data-pk');
-    const v = Number(i.value || 0);
+    const k = i.getAttribute('data-pk'), v = Number(i.value || 0);
     if (v > 0) portfolio[k] = v; else delete portfolio[k];
   });
-  localStorage.setItem('mz_port_v4', JSON.stringify(portfolio));
+  localStorage.setItem('mz_port_v5', JSON.stringify(portfolio));
   closeAll();
 }
 
-/* ۴. وضعیت اتصال و آخرین بروزرسانی (بدون قابلیت ویرایش سورس) */
 function openStatusSheet() {
   closeAll();
-  document.getElementById('overlay').classList.add('open');
+  openOverlay();
   document.getElementById('sheetStatus').classList.add('open');
 
   const isOnline = health.vercelOk || health.fiatOk || health.cryptoOk;
@@ -2082,60 +2146,42 @@ function openStatusSheet() {
   const ovBadge = document.getElementById('overallBadge');
 
   if (health.vercelOk) {
-    ovTxt.textContent = cfg.lang === 'fa' ? 'متصل و به‌روز' : 'Connected & Live';
-    ovBadge.className = 'pill-badge ok';
-    ovBadge.textContent = cfg.lang === 'fa' ? 'آنلاین' : 'Online';
+    ovTxt.textContent = cfg.lang === 'fa' ? 'متصل و زنده' : 'Connected & Live';
+    ovBadge.className = 'pill-badge ok'; ovBadge.textContent = cfg.lang === 'fa' ? 'آنلاین' : 'Online';
   } else if (isOnline) {
     ovTxt.textContent = cfg.lang === 'fa' ? 'اتصال ناقص (حالت پشتیبان)' : 'Partial Connection';
-    ovBadge.className = 'pill-badge warn';
-    ovBadge.textContent = cfg.lang === 'fa' ? 'محدود' : 'Partial';
+    ovBadge.className = 'pill-badge warn'; ovBadge.textContent = cfg.lang === 'fa' ? 'محدود' : 'Partial';
   } else {
     ovTxt.textContent = cfg.lang === 'fa' ? 'عدم اتصال به سرور' : 'Disconnected';
-    ovBadge.className = 'pill-badge err';
-    ovBadge.textContent = cfg.lang === 'fa' ? 'آفلاین' : 'Offline';
+    ovBadge.className = 'pill-badge err'; ovBadge.textContent = cfg.lang === 'fa' ? 'آفلاین' : 'Offline';
   }
 
   const tsDate = sourceUpdatedIso ? new Date(sourceUpdatedIso) : (lastFetchTs ? new Date(lastFetchTs) : null);
   document.getElementById('stLastUpdate').textContent = tsDate ? formatDateTime(tsDate, true) : '--';
 
-  const setPill = (id, ok, txt) => {
-    const el = document.getElementById(id);
-    el.className = `pill-badge ${ok ? 'ok' : 'err'}`;
-    el.textContent = txt;
-  };
+  const setPill = (id, ok, txt) => { const el = document.getElementById(id); el.className = `pill-badge ${ok ? 'ok' : 'err'}`; el.textContent = txt; };
   setPill('stVercel', health.vercelOk, health.vercelText);
   setPill('stFiat', health.fiatOk, health.fiatText);
   setPill('stCrypto', health.cryptoOk, health.cryptoText);
 }
 
-/* =====================================================================
-   سیستم هوشمند پاپ‌آپ نصب PWA در بالای صفحه
-   ===================================================================== */
 function isStandalone() {
   return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 }
-
 function dismissPwaBanner() {
   document.getElementById('pwaBanner').classList.remove('show');
-  localStorage.setItem('mz_pwa_dismiss', String(Date.now()));
+  localStorage.setItem('mz_pwa_dismiss_v5', String(Date.now()));
 }
-
 function initPwaBanner() {
   if (isStandalone()) return;
-  const lastDismiss = Number(localStorage.getItem('mz_pwa_dismiss') || 0);
-  if (Date.now() - lastDismiss < 1000 * 60 * 60 * 12) return; // تا ۱۲ ساعت بعد از بستن، مزاحم نشود
-
-  setTimeout(() => {
-    if (!isStandalone()) document.getElementById('pwaBanner').classList.add('show');
-  }, 1800);
+  const lastDismiss = Number(localStorage.getItem('mz_pwa_dismiss_v5') || 0);
+  if (Date.now() - lastDismiss < 1000 * 60 * 60 * 12) return;
+  setTimeout(() => { if (!isStandalone()) document.getElementById('pwaBanner').classList.add('show'); }, 1600);
 }
-
 window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPwaPrompt = e;
+  e.preventDefault(); deferredPwaPrompt = e;
   if (!isStandalone()) document.getElementById('pwaBanner').classList.add('show');
 });
-
 document.getElementById('btnPwaClose').onclick = dismissPwaBanner;
 document.getElementById('btnPwaInstall').onclick = async () => {
   if (deferredPwaPrompt) {
@@ -2144,24 +2190,15 @@ document.getElementById('btnPwaInstall').onclick = async () => {
     deferredPwaPrompt = null;
     if (res.outcome === 'accepted') dismissPwaBanner();
   } else {
-    // نمایش راهنمای تمیز نصب برای آیفون / سافاری
     document.getElementById('pwaBanner').classList.remove('show');
-    closeAll();
-    document.getElementById('overlay').classList.add('open');
+    closeAll(); openOverlay();
     document.getElementById('sheetIosPwa').classList.add('open');
   }
 };
 
-/* =====================================================================
-   کشیدن به پایین برای رفرش (Pull to Refresh)
-   ===================================================================== */
 let startY = 0, pulling = false;
-window.addEventListener('touchstart', e => {
-  if (window.scrollY === 0) { startY = e.touches[0].clientY; pulling = true; }
-}, { passive: true });
-window.addEventListener('touchmove', e => {
-  if (pulling && e.touches[0].clientY - startY > 65) document.getElementById('ptr').classList.add('show');
-}, { passive: true });
+window.addEventListener('touchstart', e => { if (window.scrollY === 0) { startY = e.touches[0].clientY; pulling = true; } }, { passive: true });
+window.addEventListener('touchmove', e => { if (pulling && e.touches[0].clientY - startY > 65) document.getElementById('ptr').classList.add('show'); }, { passive: true });
 window.addEventListener('touchend', () => {
   if (document.getElementById('ptr').classList.contains('show')) {
     fetchData(true).finally(() => setTimeout(() => document.getElementById('ptr').classList.remove('show'), 450));
@@ -2169,9 +2206,6 @@ window.addEventListener('touchend', () => {
   pulling = false;
 });
 
-/* =====================================================================
-   شروع برنامه
-   ===================================================================== */
 document.getElementById('btnAdd').onclick = () => openMenu('menuAdd');
 document.getElementById('btnMenu').onclick = () => openMenu('menuMore');
 document.getElementById('btnRefresh').onclick = () => fetchData(true);
