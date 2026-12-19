@@ -62,9 +62,6 @@
     }
     button, input, select { font-family: inherit; }
 
-    /* ================================================================
-       Apple iOS 26 Liquid Glass
-       ================================================================ */
     .lg-glass {
       position: relative;
       background:
@@ -102,9 +99,6 @@
     .stage { transition: transform 0.42s var(--ease), filter 0.35s ease; transform-origin: center top; }
     body.modal-open .stage { transform: scale(0.958); filter: brightness(0.72); }
 
-    /* ================================================================
-       بنر بالای صفحه نصب PWA
-       ================================================================ */
     .pwa-banner {
       position: fixed; top: calc(var(--safe-top) + 10px); left: 50%;
       transform: translate(-50%, -150%) scale(0.92);
@@ -126,7 +120,6 @@
     .pwa-install-btn { border: none; border-radius: 99px; padding: 7px 14px; background: #fff; color: #000; font-size: 12px; font-weight: 800; cursor: pointer; }
     .pwa-close-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: rgba(255,255,255,0.14); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
-    /* اسپلش و Pull to Refresh */
     #splash { position: fixed; inset: 0; z-index: 9999; background: #000; display: flex; align-items: center; justify-content: center; transition: opacity 0.42s ease, visibility 0.42s ease; }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-coin { width: 72px; height: 72px; animation: flipCoin 1.15s ease-in-out infinite; object-fit: contain; }
@@ -137,9 +130,6 @@
     .spinner { width: 17px; height: 17px; border: 2.2px solid rgba(255,255,255,0.22); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ================================================================
-       صفحه اصلی (طراحی دقیق، خوانا و تمیز با الهام از کارت قیمت زومیت)
-       ================================================================ */
     .wrapper { max-width: 500px; margin: 0 auto; padding-top: var(--safe-top); padding-bottom: calc(var(--safe-bottom) + 104px); }
 
     header {
@@ -162,7 +152,6 @@
     .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
     .datetime { font-size: 11.5px; color: var(--muted); font-weight: 500; }
 
-    /* شبکه کارت‌ها */
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; padding: 2px 16px 16px; }
     .grid.list-mode { grid-template-columns: 1fr; gap: 9px; }
 
@@ -203,7 +192,6 @@
 
     .card-bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: auto; }
 
-    /* برچسب تغییر روزانه دقیق و خوانا */
     .change {
       font-size: 11.5px; font-weight: 700;
       display: inline-flex; align-items: center; gap: 3px;
@@ -217,99 +205,45 @@
     body.reversed-colors .change.up { color: var(--red); background: var(--red-soft); }
     body.reversed-colors .change.down { color: var(--green); background: var(--green-soft); }
 
-    /* قیمت به سبک زومیت/زوبین: عدد درشت خوانا + واحد ظریف «تومان» کنارش */
-    .price-row {
-      display: flex; align-items: baseline; flex-wrap: nowrap; gap: 4px;
-      max-width: 100%; overflow: hidden;
-    }
-    .price-num {
-      font-size: 20.5px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2;
-      color: #FFFFFF; white-space: nowrap;
-      direction: ltr; unicode-bidi: embed;
-    }
-    .price-unit {
-      font-size: 11px; font-weight: 500; color: var(--muted);
-      white-space: nowrap; flex-shrink: 0;
-    }
+    .price-row { display: flex; align-items: baseline; flex-wrap: nowrap; gap: 4px; max-width: 100%; overflow: hidden; }
+    .price-num { font-size: 20.5px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2; color: #FFFFFF; white-space: nowrap; direction: ltr; unicode-bidi: embed; }
+    .price-unit { font-size: 11px; font-weight: 500; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
     .card.compact-big .price-num { font-size: 21px; }
-
     .buy-line { font-size: 10.5px; color: var(--muted); margin-top: -2px; }
 
-    /* حالت لیستی */
     .grid.list-mode .card { flex-direction: row; align-items: center; min-height: 76px; padding: 12px 15px; border-radius: 18px; }
     .grid.list-mode .card-top { margin-bottom: 0; align-items: center; gap: 11px; flex: 1; min-width: 0; }
     .grid.list-mode .name-group { text-align: start; }
     .grid.list-mode .card-bottom { align-items: flex-end; gap: 4px; flex-shrink: 0; }
     .grid.list-mode .price-num { font-size: 18.5px; }
 
-    /* ================================================================
-       نوار ناوبری شناور پایین دقیقاً سبک زومیت/زوبین + Liquid Glass
-       ================================================================ */
     .zoomit-dock-wrap {
-      position: fixed;
-      left: 50%;
-      bottom: calc(var(--safe-bottom) + 10px);
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 472px;
-      z-index: 120;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      pointer-events: none;
+      position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 10px);
+      transform: translateX(-50%); width: calc(100% - 28px); max-width: 472px;
+      z-index: 120; display: flex; align-items: center; gap: 10px; pointer-events: none;
     }
     .zoomit-dock-wrap > * { pointer-events: auto; }
 
     .zoomit-nav {
-      flex: 1;
-      height: 62px;
-      border-radius: 32px;
-      padding: 5px 6px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      align-items: center;
-      gap: 2px;
+      flex: 1; height: 62px; border-radius: 32px; padding: 5px 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; gap: 2px;
     }
-
     .z-tab {
-      position: relative;
-      height: 100%;
-      border: none;
-      background: transparent;
-      border-radius: 26px;
-      color: rgba(255, 255, 255, 0.58);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      cursor: pointer;
-      transition: color 0.22s ease, background 0.25s ease, transform 0.2s var(--spring);
+      position: relative; height: 100%; border: none; background: transparent; border-radius: 26px;
+      color: rgba(255,255,255,0.58); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      cursor: pointer; transition: color 0.22s ease, background 0.25s ease, transform 0.2s var(--spring);
     }
     .z-tab svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .z-tab span { font-size: 10.5px; font-weight: 600; line-height: 1; }
-    .z-tab.active {
-      color: #FFFFFF;
-      background: rgba(255, 255, 255, 0.13);
-      box-shadow: inset 0 1px 0.5px rgba(255,255,255,0.22);
-    }
+    .z-tab.active { color: #FFFFFF; background: rgba(255,255,255,0.13); box-shadow: inset 0 1px 0.5px rgba(255,255,255,0.22); }
     .z-tab:active { transform: scale(0.92); }
 
-    .z-add-fab {
-      width: 56px; height: 56px; border-radius: 50%; border: none; color: #FFFFFF;
-      display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
-    }
+    .z-add-fab { width: 56px; height: 56px; border-radius: 50%; border: none; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
     .z-add-fab:active { transform: scale(0.9); }
 
-    /* پس‌زمینه تار */
-    .overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.48);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      z-index: 200; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.48); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 200; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
     .overlay.open { opacity: 1; visibility: visible; }
 
-    /* منوهای UIMenu (+ و تنظیمات) */
     .ios-menu {
       position: fixed; bottom: calc(var(--safe-bottom) + 84px); z-index: 260;
       width: min(306px, calc(100vw - 28px)); max-height: 70dvh; border-radius: 28px;
@@ -348,9 +282,6 @@
     .ios-sub-wrap.open { grid-template-rows: 1fr; opacity: 1; border-bottom: 0.5px solid rgba(255,255,255,0.09); }
     .ios-sub-inner { overflow: hidden; } .ios-sub-inner .ios-row { min-height: 43px; padding-inline-start: 24px; font-size: 13.5px; }
 
-    /* ================================================================
-       مودال نمودار شبیه Nerkh + موشن چرخشی اعداد (Odometer)
-       ================================================================ */
     .chart-modal {
       position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 10px); transform: translate(-50%, 112%) scale(0.95);
       width: calc(100% - 18px); max-width: 484px; border-radius: 32px; padding: 18px 18px 16px; z-index: 330; opacity: 0;
@@ -395,7 +326,6 @@
     .tf-btn.active { background: rgba(255,255,255,0.16); color: #fff; }
     .tf-btn:active { transform: scale(0.92); }
 
-    /* صفحات فرعی */
     .sheet { position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 106%); width: 100%; max-width: 500px; max-height: 86dvh; border-radius: 32px 32px 0 0; padding: 10px 16px calc(var(--safe-bottom) + 20px); z-index: 320; overflow-y: auto; transition: transform 0.44s var(--ease); }
     .sheet.open { transform: translate(-50%, 0); }
     .sheet-grabber { width: 40px; height: 4.5px; border-radius: 99px; background: rgba(255,255,255,0.34); margin: 2px auto 15px; }
@@ -428,9 +358,8 @@
 </head>
 <body class="reversed-colors">
 
-  <!-- پاپ‌آپ Liquid Glass نصب PWA -->
   <div class="pwa-banner lg-glass" id="pwaBanner">
-    <div class="pwa-app-icon"><img src="./icons/emami.png" alt="مظنه" onerror="this.style.display='none'"></div>
+    <div class="pwa-app-icon"><img src="./icons/Emami.png" alt="مظنه" onerror="this.style.display='none'"></div>
     <div class="pwa-text">
       <div class="pwa-title" data-i18n="pwaTitle">نصب نسخه اپلیکیشن مظنه</div>
       <div class="pwa-sub" data-i18n="pwaSub">دسترسی سریع و تمام‌صفحه روی گوشی</div>
@@ -441,13 +370,11 @@
     </div>
   </div>
 
-  <!-- اسپلش با لوگوی سکه واقعی -->
   <div id="splash">
-    <img class="splash-coin" src="./icons/emami.png" alt="مظنه" onerror="this.outerHTML='<div style=font-size:28px;font-weight:900;color:#FFD60A>مظنه</div>'">
+    <img class="splash-coin" src="./icons/Emami.png" alt="مظنه" onerror="this.outerHTML='<div style=font-size:28px;font-weight:900;color:#FFD60A>مظنه</div>'">
   </div>
   <div id="ptr" class="lg-pill"><div class="spinner"></div></div>
 
-  <!-- بدنه اصلی -->
   <div class="stage">
     <div class="wrapper">
       <header>
@@ -467,7 +394,6 @@
     </div>
   </div>
 
-  <!-- نوار ناوبری شناور پایین سبک زومیت/زوبین + Liquid Glass -->
   <div class="zoomit-dock-wrap">
     <nav class="zoomit-nav lg-pill">
       <button class="z-tab active" id="navHome" onclick="navClick('home')">
@@ -495,13 +421,11 @@
 
   <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
-  <!-- منوی افزودن نماد (+) -->
   <div class="ios-menu menu-add-pos lg-glass" id="menuAdd">
     <div class="menu-search-bar"><input type="text" class="search-field" id="searchInput" placeholder="جستجوی ارز، سکه، طلا، رمزارز..." oninput="renderAddMenu()"></div>
     <div class="menu-scroll" id="addList"></div>
   </div>
 
-  <!-- منوی بیشتر / تنظیمات (سبک Chand با افکت Dim و زیرمنوهای نرم) -->
   <div class="ios-menu menu-more-pos lg-glass" id="menuMore">
     <div class="menu-scroll">
       <div class="ios-row top-row" id="rowView" onclick="toggleSub('subView','rowView')">
@@ -566,7 +490,6 @@
     </div>
   </div>
 
-  <!-- مودال نمودار شبیه Nerkh با Odometer و ۷ بازه زمانی -->
   <div class="chart-modal lg-glass" id="sheetChart">
     <div class="cm-top">
       <div id="cmIcon"></div>
@@ -603,7 +526,6 @@
     </div>
   </div>
 
-  <!-- شیت مبدل ارز و طلا -->
   <div class="sheet lg-glass" id="sheetConv">
     <div class="sheet-grabber"></div>
     <div class="sheet-header"><div class="sheet-title" data-i18n="converterMenu">مبدل ارز و طلا</div><button class="sheet-close" onclick="closeAll()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
@@ -612,7 +534,6 @@
     <div class="sub-card"><label class="sub-label" data-i18n="revConv">تبدیل معکوس (مبلغ به تومان)</label><input type="number" inputmode="numeric" class="ios-input" id="convTmn" placeholder="10000000" oninput="calcConvRev()"><div class="big-figure green" style="font-size:20px;" id="convOut2">--</div></div>
   </div>
 
-  <!-- شیت طلا و حباب -->
   <div class="sheet lg-glass" id="sheetGold">
     <div class="sheet-grabber"></div>
     <div class="sheet-header"><div class="sheet-title" data-i18n="goldCalcTitle">مظنه، طلا و حباب</div><button class="sheet-close" onclick="closeAll()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
@@ -630,7 +551,6 @@
     <div id="pGoldBubble" style="display:none;"><div class="sub-card-list" id="bubbleBox"></div></div>
   </div>
 
-  <!-- شیت سبد دارایی -->
   <div class="sheet lg-glass" id="sheetPort">
     <div class="sheet-grabber"></div>
     <div class="sheet-header"><div class="sheet-title" data-i18n="portfolio">سبد دارایی شخصی</div><button class="sheet-close" onclick="closeAll()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
@@ -639,7 +559,6 @@
     <button class="ios-action-btn" onclick="savePort()" data-i18n="save">ذخیره تغییرات</button>
   </div>
 
-  <!-- شیت وضعیت اتصال و بروزرسانی (فقط خواندنی) -->
   <div class="sheet lg-glass" id="sheetStatus">
     <div class="sheet-grabber"></div>
     <div class="sheet-header"><div class="sheet-title" data-i18n="serviceStatus">وضعیت اتصال و بروزرسانی</div><button class="sheet-close" onclick="closeAll()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
@@ -653,7 +572,6 @@
     <button class="ios-action-btn" onclick="fetchData(true); closeAll();" data-i18n="refreshNow">بروزرسانی مجدد قیمت‌ها</button>
   </div>
 
-  <!-- راهنمای نصب PWA روی iOS -->
   <div class="sheet lg-glass" id="sheetIosPwa">
     <div class="sheet-grabber"></div>
     <div class="sheet-header"><div class="sheet-title" data-i18n="iosGuideTitle">نصب مظنه روی آیفون</div><button class="sheet-close" onclick="closeAll()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
@@ -671,16 +589,15 @@ const GLOBAL_FIAT_API    = 'https://open.er-api.com/v6/latest/USD';
 const GLOBAL_CRYPTO_API  = 'https://min-api.cryptocompare.com/data/pricemultifull?fsyms=BTC,ETH,BNB,XRP,LTC,BCH,TRX,TON,USDT,PAXG&tsyms=USD';
 const COINGECKO_FALLBACK = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,ripple,litecoin,bitcoin-cash,tron,the-open-network,tether,pax-gold&vs_currencies=usd&include_24hr_change=true';
 
-/* مسیر ۴ لوگوی اختصاصی شما در پوشه icons/ با پشتیبان SVG */
 const COIN_IMAGES = {
-  GRAM:    './icons/gram18.png',
-  GOLD24:  './icons/gram18.png',
-  MITHQAL: './icons/mithqal.png',
-  AZADI:   './icons/azadi.png',
-  HALF:    './icons/azadi.png',
-  QUARTER: './icons/azadi.png',
-  GERAMI:  './icons/azadi.png',
-  EMAMI:   './icons/emami.png'
+  GRAM:    './icons/18.png',
+  GOLD24:  './icons/18.png',
+  MITHQAL: './icons/Mithqual.png',
+  AZADI:   './icons/Azadi.png',
+  HALF:    './icons/Azadi.png',
+  QUARTER: './icons/Azadi.png',
+  GERAMI:  './icons/Azadi.png',
+  EMAMI:   './icons/Emami.png'
 };
 
 const ASSETS = {
@@ -731,7 +648,6 @@ const ASSETS = {
   AFN: { fa: 'افغانی', en: 'Afghan Afghani', code: 'AFN', type: 'fiat', flag: 'af', tgju: ['price_afn'] }
 };
 
-/* پیش‌فرض فرمت کامل (سبک زومیت: عدد دقیق + تومان) */
 const DEF_CFG = { viewMode: 'grid', colorMode: 'reversed', showBuy: 'hidden', compact: 'false', calendar: 'persian', lang: 'fa' };
 let cfg        = { ...DEF_CFG, ...JSON.parse(localStorage.getItem('mz_cfg_v7') || '{}') };
 let homeItems  = JSON.parse(localStorage.getItem('mz_home_v7') || 'null') || ['USD', 'GRAM', 'EUR', 'EMAMI', 'USDT', 'MITHQAL', 'AZADI'];
@@ -836,7 +752,6 @@ const TXT = {
   }
 };
 
-/* فرمت قیمت دقیق به سبک زومیت/زوبین (عدد تمیز با جداکننده + برچسب ظریف «تومان» یا «میلیون») */
 function formatPriceParts(val, forceFull = false) {
   if (!val || isNaN(val)) return { num: '--', unit: '', compactBig: false };
   const numVal = Number(val);
@@ -844,21 +759,12 @@ function formatPriceParts(val, forceFull = false) {
 
   if (useCompact && numVal >= 10000000) {
     const m = (numVal / 1000000).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
-    return {
-      num: cfg.lang === 'fa' ? toFa(m) : m,
-      unit: cfg.lang === 'fa' ? TXT.fa.million : 'M',
-      compactBig: true
-    };
+    return { num: cfg.lang === 'fa' ? toFa(m) : m, unit: cfg.lang === 'fa' ? TXT.fa.million : 'M', compactBig: true };
   }
   const formatted = numVal < 100
     ? numVal.toLocaleString('en-US', { maximumFractionDigits: 2 })
     : Math.round(numVal).toLocaleString('en-US');
-
-  return {
-    num: cfg.lang === 'fa' ? toFa(formatted) : formatted,
-    unit: TXT[cfg.lang].tmn,
-    compactBig: false
-  };
+  return { num: cfg.lang === 'fa' ? toFa(formatted) : formatted, unit: TXT[cfg.lang].tmn, compactBig: false };
 }
 
 function fmtPriceText(val, forceFull = false) {
@@ -876,8 +782,6 @@ function fmtChange(d) {
   if (absAmt >= 1000000) {
     const m = (absAmt / 1000000).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
     text = cfg.lang === 'fa' ? `${arrow} ${m} م` : `${arrow}${m}M`;
-  } else if (absAmt >= 1000) {
-    text = `${arrow} ${Math.round(absAmt).toLocaleString('en-US')}`;
   } else if (absAmt >= 10) {
     text = `${arrow} ${Math.round(absAmt).toLocaleString('en-US')}`;
   } else {
@@ -886,7 +790,6 @@ function fmtChange(d) {
   return { txt: cfg.lang === 'fa' ? toFa(text) : text, cls };
 }
 
-/* موشن چرخشی اعداد (Odometer) */
 let lastOdoPattern = '';
 function setOdometerPrice(val) {
   const container = document.getElementById('cmOdoPrice');
@@ -926,7 +829,6 @@ function setOdometerPrice(val) {
   }
 }
 
-/* دریافت داده‌های زنده (TGJU + LIVE_CHANGES + Global) */
 function findTgjuEntry(dataObj, aliases) {
   if (!dataObj || !aliases) return null;
   for (const key of aliases) { const e = dataObj[key]; if (e && !e.error && Number(e.value ?? e.p) > 0) return e; }
@@ -1052,7 +954,6 @@ function connectSSE() {
   } catch {}
 }
 
-/* نمودار واقعی Nerkh */
 function formatAxisTick(pt, tf) {
   if (pt.j && cfg.calendar === 'persian') {
     const p = pt.j.split('/');
@@ -1181,12 +1082,11 @@ function renderNerkhChart(points, tf) {
   stage.onpointerup = restoreLive; stage.onpointercancel = restoreLive;
 }
 
-/* آیکون‌ها (با استفاده مستقیم از ۴ لوگوی PNG آپلودشده در پوشه icons/) */
 function getIconHTML(code, asset, menuSize = false) {
   const cls = menuSize ? 'row-asset-icon' : 'icon-wrapper';
   if (asset.type === 'fiat') return `<div class="${cls}"><img src="https://flagcdn.com/w80/${asset.flag}.png" alt="${asset.code}" loading="lazy" onerror="this.parentElement.textContent='${asset.code.slice(0,2)}'"></div>`;
   if (asset.type === 'crypto') return `<div class="${cls}"><img src="${asset.icon}" alt="${asset.code}" loading="lazy" onerror="this.parentElement.textContent='${asset.code.slice(0,2)}'"></div>`;
-  const imgSrc = COIN_IMAGES[code] || './icons/gram18.png';
+  const imgSrc = COIN_IMAGES[code] || './icons/18.png';
   const fallbackTxt = code === 'GRAM' ? '۱۸' : code === 'MITHQAL' ? 'مثقال' : 'سکه';
   return `<div class="${cls} coin-wrap"><img src="${imgSrc}" alt="${asset.fa}" loading="lazy" onerror="this.parentElement.style.background='#EFC032';this.parentElement.style.color='#4E3400';this.parentElement.style.fontWeight='800';this.parentElement.style.fontSize='10px';this.parentElement.textContent='${fallbackTxt}'"></div>`;
 }
@@ -1274,7 +1174,6 @@ function renderAddMenu() {
 
 function renderAll() { applyConfigUI(); renderGrid(); }
 
-/* ناوبری پایین سبک زومیت */
 function setActiveNav(tab) {
   ['navHome', 'navConv', 'navGold', 'navMenu'].forEach(id => document.getElementById(id).classList.remove('active'));
   const map = { home: 'navHome', conv: 'navConv', gold: 'navGold', menu: 'navMenu' };
@@ -1284,20 +1183,11 @@ function navClick(tab) {
   if (tab === 'home') { closeAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (tab === 'conv') { openConverterSheet(); setActiveNav('conv'); return; }
   if (tab === 'gold') { openGoldSheet(false); setActiveNav('gold'); return; }
-  if (tab === 'menu') {
-    const was = document.getElementById('menuMore').classList.contains('open');
-    openMenu('menuMore');
-    setActiveNav(was ? 'home' : 'menu');
-  }
+  if (tab === 'menu') { const was = document.getElementById('menuMore').classList.contains('open'); openMenu('menuMore'); setActiveNav(was ? 'home' : 'menu'); }
 }
 
 function openOverlay() { document.getElementById('overlay').classList.add('open'); document.body.classList.add('modal-open'); }
-function closeAll() {
-  document.getElementById('overlay').classList.remove('open');
-  document.body.classList.remove('modal-open');
-  document.querySelectorAll('.ios-menu, .sheet, .chart-modal').forEach(el => el.classList.remove('open'));
-  resetSubmenus(); setActiveNav('home');
-}
+function closeAll() { document.getElementById('overlay').classList.remove('open'); document.body.classList.remove('modal-open'); document.querySelectorAll('.ios-menu, .sheet, .chart-modal').forEach(el => el.classList.remove('open')); resetSubmenus(); setActiveNav('home'); }
 function resetSubmenus() { document.getElementById('menuMore').classList.remove('has-open-sub'); document.querySelectorAll('.ios-sub-wrap').forEach(s => s.classList.remove('open')); document.querySelectorAll('#menuMore .top-row').forEach(r => r.classList.remove('expanded')); }
 function openMenu(id) { const el = document.getElementById(id), was = el.classList.contains('open'); closeAll(); if (!was) { openOverlay(); el.classList.add('open'); if (id === 'menuAdd') renderAddMenu(); } }
 function toggleSub(subId, rowId) { const target = document.getElementById(subId), row = document.getElementById(rowId), menu = document.getElementById('menuMore'), isOpen = target.classList.contains('open'); resetSubmenus(); if (!isOpen) { target.classList.add('open'); row.classList.add('expanded'); menu.classList.add('has-open-sub'); } }
